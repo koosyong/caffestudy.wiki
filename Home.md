@@ -6,6 +6,7 @@
 
 # 공부자료
 * 설치방법
+** 윈도우
 * Hello cuda
 * Hello caffe
 
