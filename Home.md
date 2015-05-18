@@ -17,6 +17,8 @@
 * Layer 란? 
 * 예제 4. Multinomial logistic regression
 
+### caffe를 활용해 봅시다.
+
 # 프로젝트
 * 아이디어 모집 중!
 
