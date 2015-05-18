@@ -12,6 +12,6 @@
 어떻게? 
 
 # Contents
-* Hello caffe[HelloCaffe](HelloCaffe)
-* Hello Cuda
+* [HelloCaffe](HelloCaffe)
+* [HelloCuda](HelloCuda)
 * Examples
