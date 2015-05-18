@@ -1,5 +1,7 @@
 ### [test_*.cpp 목록](https://github.com/BVLC/caffe/tree/master/src/caffe/test)
 
+카테고리를 나눠봅시다. 
+
 test_accuracy_layer  
 test_argmax_layer  
 test_benchmark  
