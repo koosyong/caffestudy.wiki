@@ -14,7 +14,7 @@
    * Hello caffe
 
 ### caffe 소스를 파해쳐 봅시다.
-* caffe 자료구조 1
+* caffe 자료구조
    * Blob 이란?
    * 예제 1. 렌덤 데이터 생성
 * GPU를 이용해 봅시다.
