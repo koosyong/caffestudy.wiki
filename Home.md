@@ -9,7 +9,7 @@
    * 우분투 
    * 윈도우즈
    * 맥OS
-* 첫경험
+* 첫 경험
    * Hello cuda
    * Hello caffe
 
