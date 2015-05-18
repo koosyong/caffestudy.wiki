@@ -7,6 +7,8 @@
 # 공부자료
 * 설치방법
    * 우분투 
+   * 윈도우즈
+   * 맥OS
 * Hello cuda
 * Hello caffe
 
