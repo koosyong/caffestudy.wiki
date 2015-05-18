@@ -9,19 +9,21 @@
    * 우분투 
    * 윈도우즈
    * 맥OS
-* Hello cuda
-* Hello caffe
+* 첫경험
+   * Hello cuda
+   * Hello caffe
 
 ### caffe 소스를 파해쳐 봅시다.
 * Blob (caffe 자료구조)
-* 예제 1. 렌덤 데이터 생성
+   * 예제 1. 렌덤 데이터 생성
 * Math functions 
-* 예제 2. GPU 또는 CPU 에서 연산하기
+   * 예제 2. GPU 또는 CPU 에서 연산하기
 * 데이터셋 읽어오기: MNIST dataset
-* 예제 3. Nearest Neighbor Classification
+   * 예제 3. Nearest Neighbor Classification
 * Layer 란? 
-* 예제 4. Multinomial logistic regression
+   * 예제 4. Multinomial logistic regression
 * Net 이란?
+   * 예제 5. ...
 * ...
 
 ### caffe를 활용해 봅시다.
