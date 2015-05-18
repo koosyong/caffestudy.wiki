@@ -32,7 +32,7 @@
    * 예제 6. ...
 * ...
 
-### caffe test 따라하기
+### [caffe test 따라하기](caffeTest)
 
 
 ### caffe를 활용해 봅시다.
