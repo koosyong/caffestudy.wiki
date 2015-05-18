@@ -4,7 +4,19 @@
 
 # 공부자료
 * 설치방법
+* Hello cuda
 * Hello caffe
+* Blob (caffe 자료구조)
+* 예제 1. 렌덤 데이터 생성
+* Math functions 
+* 예제 2. GPU 또는 CPU 에서 연산하기
+* 데이터셋 읽어오기: MNIST dataset
+* 예제 3. Nearest Neighbor Classification
+* Layer 란? 
+* 예제 4. Multinomial logistic regression
+
+# 프로젝트
+* 아이디어 모집 중!
 
 # 딥러닝 배경지식 및 참고자료
 * 유용한 사이트 
