@@ -14,7 +14,6 @@
 # Contents
 * [HelloCaffe](HelloCaffe)
 * [HelloCuda](HelloCuda)
+* [Examples](Examples)
 
 # References
-
-* [Examples](Examples)
