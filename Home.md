@@ -6,7 +6,7 @@
 
 # 공부자료
 * 설치방법
-** 윈도우
+   * 우분투 
 * Hello cuda
 * Hello caffe
 
