@@ -4,8 +4,9 @@
 
 # 공부자료
 * 설치방법
-+ Hello cuda
+* Hello cuda
 * Hello caffe
+## caffe 소스를 파해쳐 봅시다.
 * Blob (caffe 자료구조)
 * 예제 1. 렌덤 데이터 생성
 * Math functions 
