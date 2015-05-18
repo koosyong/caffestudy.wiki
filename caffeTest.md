@@ -1,13 +1,9 @@
 ### test_*.cpp 목록
 
-test_accuracy_layer
-
-test_argmax_layer
-
-test_benchmark
-
-test_blob
-
+test_accuracy_layer  
+test_argmax_layer  
+test_benchmark  
+test_blob  
 test_caffe_main
 
 test_common
