@@ -16,6 +16,8 @@
 * 예제 3. Nearest Neighbor Classification
 * Layer 란? 
 * 예제 4. Multinomial logistic regression
+* Net 이란?
+* ...
 
 ### caffe를 활용해 봅시다.
 * caffe tutorial
