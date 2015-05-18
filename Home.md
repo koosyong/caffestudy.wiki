@@ -18,6 +18,7 @@
 * 예제 4. Multinomial logistic regression
 
 ### caffe를 활용해 봅시다.
+* caffe tutorial
 
 # 프로젝트
 * 아이디어 모집 중!
