@@ -51,3 +51,4 @@ caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완�
   * 이 네트워크는 CPU 또는 GPU에서 동작하며, 이는 하나의 switch로 세팅할 수 있다. 두 모드는 동일한 결과를 출력한다. 이는 모델 정의와는 독립적으로 동작함. 
 
 * Training a network  
+![caffe network model for mnist digit classification](https://github.com/koosyong/caffestudy/blob/master/docs/wiki/caffe_network_mnist.png)
