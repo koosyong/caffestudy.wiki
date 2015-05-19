@@ -29,3 +29,5 @@ caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완�
 * **Test coverage**: 각 개별 모듈은 각 test code를 가지고 있음. _(처음 make 할 때 test code 동작을 확인할 수 있습니다. 또한 각 모듈화된 test code를 공부함으로써 caffe의 각 모듈 기능 사용법을 배울 수 있습니다.)_
 * **Python and Matlab bindings**: 기존 코드들과의 인터페이싱을 위해 python/matlab binding을 지원합니다. 네트워크를 구성하거나 입출력 뿐 아니라 python binding은 solver module에 접근함으로써 새로운 훈련과정을 구성할 수 있습니다. _(이거 탐나는 기능이네요. 누구 python 잘 하시는 분께서 알려주시면 좋을 듯 합니다.)_
 * **Pre-trained reference models**: 비젼인식에 관한 참고모델(AlexNet ImageNet, R-CNN detection model) 제공 (BSD license 아님)
+
+### Comparison to related software
