@@ -14,3 +14,9 @@ caffe는 Berkeley Vision and Learning Center (BVLC)에 의해 개발되었고 Gi
 * 특징: 유닛 테스트, 엄격하고 빠른 배포, 모듈화된 코드, 네트워크 정의와 실제 구현간의 엄격한 구분. 
 * 활용영역: 비젼 및 음성 인식, 로보틱스, 뉴로사이언스 등
 
+### Highlights of caffe
+caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완성된 툴킷을 지원한다. 연구자들 및 개발자들이 최신 머신러닝의 세계로 뛰어들기에 이상적인 시작점이다. 동시에 산업현장에서 즉시 쓰일 수 있도록 현존하는 가장 빠른 성능을 가진 알고리즘들이 구현되어 있다.
+* **Modularity**: 
+* **Separation of representation and implementation**:
+* **Test coverage**:
+* **Python and Matlab bindings**:
