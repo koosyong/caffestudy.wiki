@@ -39,7 +39,10 @@
 
 
 ### caffe를 활용해 봅시다.
-
+* Object detection
+* Featue extraction
+* Image categorization
+* ...
 
 
 ***
