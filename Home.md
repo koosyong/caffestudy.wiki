@@ -4,7 +4,7 @@
 ***
 
 # 소개
-* caffe란? 
+* [caffe란?](intro_caffe)
 * GPU 프로그래밍 (NVIDIA CUDA toolkit)
 
 # 공부자료
