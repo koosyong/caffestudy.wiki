@@ -39,6 +39,7 @@ caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완�
   * blob은 메모리 인터페이스를 제공하며, CPU/GPU간 동기화 및 이종 연산에 대한 고민을 하지 않도록 한다. _(제 경험상 동기화에 꽤 많은 계산 시간을 요구하기 때문에 고민을 좀 하긴 해야 합니다. 그래도 고려만 할 뿐 실제 구현은 안해도 되니 편합니다.)_ 메모리는 요청에 의해 할당됨. 
   * 모델은 Google Protocol Buffers 에 의해 저장됨. protobuf의 특징: 최소사이즈 바이너리 스트링, 효율적인 시리얼화, text format 등등 _(써보니 xml 보다 장점이 많습니다.)_
   * 대용량 데이터셋은 LevelDB에 저장됨. 
+
 * Layers
   * 하나 또는 다수의 blob을 입력으로 하고, 하나 또는 다수의 blob을 출력으로 하는 네트워크의 구성 단위. 
   * **forward pass**: 입력 --> 출력
@@ -46,4 +47,7 @@ caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완�
   * convolution, pooling, inner products, rectified linear, logistic, local response normalization, element-wise operations, losses like softmax and hinge 등의 형태를 가지는 layer 제공. 
  
 * Networks and Run Mode
+  * caffe network는 디스크로부터 data를 로딩하는 data layer부터 목적(오류)함수를 계산하는 loss layer까지 하나의 네트워크로 구성된다. 
+  * 이 네트워크는 CPU 또는 GPU에서 동작하며, 이는 하나의 switch로 세팅할 수 있다. 두 모드는 동일한 결과를 출력한다. 이는 모델 정의와는 독립적으로 동작함. 
+
 * Training a network  
