@@ -40,5 +40,10 @@ caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완�
   * 모델은 Google Protocol Buffers 에 의해 저장됨. protobuf의 특징: 최소사이즈 바이너리 스트링, 효율적인 시리얼화, text format 등등 _(써보니 xml 보다 장점이 많습니다.)_
   * 대용량 데이터셋은 LevelDB에 저장됨. 
 * Layers
+  * 하나 또는 다수의 blob을 입력으로 하고, 하나 또는 다수의 blob을 출력으로 하는 네트워크의 구성 단위. 
+  * **forward pass**: 입력 --> 출력
+  * **backward pass*: 출력의 구배(gradient)를 통해 layer의 파라미터들의 증감(gradient)를 계산. 최종 출력의 오차를 역전파 (back probagation) 함.
+  * convolution, pooling, inner products, rectified linear, logistic, local response normalization, element-wise operations, losses like softmax and hinge 등의 함수 형태를 가지는 layer 제공. 
+ 
 * Networks and Run Mode
 * Training a network  
