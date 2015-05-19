@@ -43,7 +43,7 @@ caffe는 네트워크 모델의 학습, 테스트, 튜닝, 배포를 위한 완�
   * 하나 또는 다수의 blob을 입력으로 하고, 하나 또는 다수의 blob을 출력으로 하는 네트워크의 구성 단위. 
   * **forward pass**: 입력 --> 출력
   * **backward pass*: 출력의 구배(gradient)를 통해 layer의 파라미터들의 증감(gradient)를 계산. 최종 출력의 오차를 역전파 (back probagation) 함.
-  * convolution, pooling, inner products, rectified linear, logistic, local response normalization, element-wise operations, losses like softmax and hinge 등의 함수 형태를 가지는 layer 제공. 
+  * convolution, pooling, inner products, rectified linear, logistic, local response normalization, element-wise operations, losses like softmax and hinge 등의 형태를 가지는 layer 제공. 
  
 * Networks and Run Mode
 * Training a network  
