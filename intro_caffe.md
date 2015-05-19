@@ -1,11 +1,11 @@
 ## [Caffe: Convolutional Architecture for Fast Feature Embedding](http://arxiv.org/abs/1408.5093)
     @inproceedings{jia2014caffe,
-    title={Caffe: Convolutional architecture for fast feature embedding},
-    author={Jia, Yangqing and Shelhamer, Evan and Donahue, Jeff and Karayev, Sergey and Long, Jonathan and Girshick, Ross and Guadarrama, Sergio and Darrell, Trevor},
-    booktitle={Proceedings of the ACM International Conference on Multimedia},
-    pages={675--678},
-    year={2014},
-    organization={ACM}
+      title={Caffe: Convolutional architecture for fast feature embedding},
+      author={Jia, Yangqing and Shelhamer, Evan and Donahue, Jeff and Karayev, Sergey and Long, Jonathan and Girshick, Ross and Guadarrama, Sergio and Darrell, Trevor},
+      booktitle={Proceedings of the ACM International Conference on Multimedia},
+      pages={675--678},
+      year={2014},
+      organization={ACM}
     }
 
 ### Abstract
