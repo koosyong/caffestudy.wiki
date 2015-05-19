@@ -16,6 +16,8 @@
    * Hello cuda
    * Hello caffe
 
+### caffe 투토리얼
+
 ### caffe 소스를 파해쳐 봅시다.
 * caffe 자료구조
    * Blob 이란?
@@ -37,7 +39,7 @@
 
 
 ### caffe를 활용해 봅시다.
-* caffe tutorial
+
 
 
 ***
