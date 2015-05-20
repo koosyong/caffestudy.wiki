@@ -9,7 +9,7 @@
 
 # 공부자료
 * 설치방법
-   * [우분투 14.04](install_ubuntu)
+   * [우분투 14.04 - To_Be_Written](install_ubuntu)
    * 윈도우즈 (작성자 지원요망)
    * 맥OS (작성자 지원요망)
 * 첫 경험
