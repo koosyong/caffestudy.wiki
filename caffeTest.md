@@ -80,3 +80,5 @@ test_im2col_layer
     * test_slice_layer  
     * test_split_layer  
     * test_stochastic_pooling  
+
+> 대략 나누어봤는데 부분부분은 제 자신, 모호하기도 합니다. 확실하신 내용은 수정, 변경해주세요.
