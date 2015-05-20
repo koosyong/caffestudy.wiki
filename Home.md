@@ -16,7 +16,7 @@
    * Hello cuda
    * Hello caffe
 
-### [caffe 투토리얼](caffeTutorial)
+### [caffe 튜토리얼](caffeTutorial)
 
 ### caffe 소스를 파해쳐 봅시다.
 * caffe 자료구조
