@@ -11,9 +11,9 @@
     * test_blob  
 
 * 불명
-test_platform  
-test_common (what is it?)
-test_util_blas  
+    * test_platform  
+    * test_common (what is it?)
+    * test_util_blas  
 
 * 주작동 예제
     * test_internal_thread  
