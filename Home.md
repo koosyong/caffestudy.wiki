@@ -9,9 +9,9 @@
 
 # 공부자료
 * 설치방법
-   * [우분투](install_ubuntu)
-   * 윈도우즈
-   * 맥OS
+   * [우분투 14.04](install_ubuntu)
+   * 윈도우즈 (작성자 지원요망)
+   * 맥OS (작성자 지원요망)
 * 첫 경험
    * Hello cuda
    * Hello caffe
