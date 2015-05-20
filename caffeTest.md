@@ -29,7 +29,7 @@
     * test_upgrade_proto (obosolite)  
 
 * 망 형성 예제
-test_net    
+    * test_net    
 
 * 유틸리티성 예제
     * test_math_functions  
@@ -61,7 +61,7 @@ test_im2col_layer
     * test_tanh_layer  
     * test_threshold_layer  
 
-* 레이어 예제 (중요도 낮음)
+* 레이어 예제 (기타)
     * test_contrastive_loss_layer   
     * test_deconvolution_layer  
     * test_dummy_data_layer  
