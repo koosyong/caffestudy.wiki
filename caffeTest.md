@@ -3,7 +3,7 @@
 카테고리를 나눠봅시다. 
 
 * 주실행 예제
-test_caffe_main 
+    * test_caffe_main 
 test_benchmark (optional)  
 
 * 기본 자료구조 예제
