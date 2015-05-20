@@ -2,6 +2,8 @@
 
 카테고리를 나눠봅시다. 
 
+# 작동 예제군
+
 * 주실행 예제
     * test_caffe_main 
     * test_benchmark (optional)  
@@ -15,9 +17,8 @@
     * test_common (what is it?)
     * test_util_blas  
 
-* 주작동 예제
+* 내부작동 예제
     * test_internal_thread  
-    * test_layer_factory  
 
 * 데이터 입출력 예제
     * test_data_transformer 
@@ -30,11 +31,14 @@
 
 * 망 형성 예제
     * test_net    
+    * test_layer_factory  
 
 * 유틸리티성 예제
     * test_math_functions  
     * test_random_number_generator  
     * test_filler  
+
+# 레이어 예제군
 
 * 레이어 예제 (중요)
     * test_data_layer 
@@ -42,7 +46,7 @@
     * test_memory_data_layer
     * test_convolution_layer
     * test_im2col_kernel  
-test_im2col_layer   
+    * test_im2col_layer   
     * test_inner_product_layer
     * test_solver  
     * test_pooling_layer  
