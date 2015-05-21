@@ -5,6 +5,8 @@
 
 ***
 
-# 설치 
-* test
-* GPU 프로그래밍 (NVIDIA CUDA toolkit)
+# 설치 성공한 환경
+   * MacBook Pro (Retina, 15-inch, Mid 2014)
+   * OSX Yosemite 10.10.2
+   * 2.5GHz Intel Core i7
+   * Nvidia GeForce GT 750M 2048MB
