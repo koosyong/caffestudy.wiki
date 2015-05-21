@@ -11,7 +11,7 @@
 * 설치방법
    * [우분투 14.04 [ToBeWritten]](install_ubuntu)
    * 윈도우즈 (작성자 지원요망)
-   * 맥OS (작성자 지원요망)
+   * [맥OSX 10.10 (garion9013)](install_osx)
 * 첫 경험
    * Hello cuda
    * Hello caffe
