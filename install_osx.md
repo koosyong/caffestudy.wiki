@@ -38,12 +38,13 @@
 ```
 
 ### 4) cuDNN 설치
-일단, 저는 설치 해보았으나 CUDA 7과 호환이 되지 않아 예제 프로그램을 돌릴 수가 없었고, 결과적으로는 cuDNN을 사용하지 않았습니다.
-안되는 이유를 얼핏 구글링 해봤는데, OSX에서 CUDA 7과 cuDNN 6.5가 호환이 되지 않는다고 합니다. [참고](https://groups.google.com/forum/#!topic/caffe-users/7vYcs7VYUX8)
+일단, 저는 cuDNN을 설치 해보았으나 CUDA 7과 호환이 되지 않아 예제 프로그램을 돌릴 수가 없었고,
+결과적으로는 caffe 설치 시에 cuDNN을 사용하지 않았습니다.
+안되는 이유를 잠깐 구글링 해봤는데, OSX에서 CUDA 7과 cuDNN 6.5가 호환이 되지 않는다고 합니다. [참고](https://groups.google.com/forum/#!topic/caffe-users/7vYcs7VYUX8)
 
 ### 5) Homebrew를 통한 나머지 Dependent 라이브러리 설치
 1. ```brew edit opencv```
-2. 편집기로 opencv.rb가 나옵니다. brew에서 패키지 관리할 때, 내부적으로 사용되는 명령어들로 추정됩니다.
+2. 편집기로 opencv.rb가 수정됩니다. brew에서 패키지 관리할 때, 각 패키지별로 내부적으로 사용되는 명령어들 같습니다.
 다음 라인을 찾아서
 ```
   args << "-DPYTHON#{py_ver}_LIBRARY=#{py_lib}/libpython2.7.#{dylib}"
@@ -66,14 +67,18 @@
 ```
 5. 이 다음 과정에서 삽질을 하였는데... Boost 1.55를 잘(?) 설치해야합니다.
 아래 명령어를 실행한 뒤에 1.55가 설치되는지 확인해보시구요.
-다음 두 가지 중 어떤 것을 시도해서 성공했는지, 차이가 뭔지 잘 모르겠습니다. 지우고 다시 깔고를 반복하다보니..;
+다음 두 가지 중 어떤 것을 시도해서 성공했는지, 차이가 뭔지 잘 기억이 나지 않습니다. 워낙 지우고 다시 깔고를 반복하다보니..
 
-1) Hoondy님 블로그의 방법
-```brew install --build-from-source --fresh -vd boost boost-python```
-2) 구글링한 방법
-```brew install --build-from-source --with-python --fresh -vd boost```
+1) Hoondy님 블로그의 방법<br>
+```
+  brew install --build-from-source --fresh -vd boost boost-python
+```
+2) 구글링한 방법<br>
+```
+  brew install --build-from-source --with-python --fresh -vd boost
+```
 
-6. Caffe 설치
+### 6) Caffe 설치
 1. Github에서 caffe를 다운 받습니다.
 ```git clone https://github.com/BVLC/caffe.git```
 2. 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
@@ -81,8 +86,26 @@
 cd caffe
 cp Makefile.config.example Makefile.config
 ```
-3. 같은 디렉토리에서 Makefile.config 설정을 바꿔줍니다.
+3. 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다. PYTHON_INCLUDE를 comment-out하시고, Anaconda python을 위한 설정을 해줍니다.
+```
+# Comment-out 해야하는 부분
+# PYTHON_INCLUDE := /usr/include/python2.7 \
+# 		/usr/lib/python2.7/dist-packages/numpy/core/include
+...
+# PYTHON_LIB := $(ANACONDA_HOME)/lib
 
+# Anaconda python을 설치하였을 시의 setting
+ANACONDA_HOME := $(HOME)/anaconda
+PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
+		$(ANACONDA_HOME)/include/python2.7 \
+		$(ANACONDA_HOME)/lib/python2.7/site-packages/numpy/core/include \
+```
+
+4. BLAS 설정을 확인합니다.
+```
+# BLAS는 Default 설정을 그대로 둠.(vecLib의 사용 여부는 확인되지 않음.)
+BLAS := atlas
+```
 
 # Footnotes
 1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
