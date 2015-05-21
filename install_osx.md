@@ -124,6 +124,14 @@ BLAS := atlas
   make runtest
 ```
 
+저는 아래와 같은 결과가 나왔습니다.
+```
+[----------] Global test environment tear-down
+[==========] 1160 tests from 198 test cases ran. (242354 ms total)
+[  PASSED  ] 1160 tests.
+
+  YOU HAVE 2 DISABLED TESTS
+```
 
 # Footnotes
 1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
