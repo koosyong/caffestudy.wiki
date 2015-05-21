@@ -23,7 +23,7 @@
 ### 2) Anaconda 파이썬 설치
 [Anaconda Python.](https://store.continuum.io/cshop/anaconda) 파이썬의 한 종류인데, 여기서 설치되는 hdf5가 Caffe에서 사용된다고 합니다.
 
-1. 사이트 들어가셔서 패키지 다운받고, 홈 폴더에 설치합니다.
+1.  사이트 들어가셔서 패키지 다운받고, 홈 폴더에 설치합니다.
 2. .bash_profile에 PATH 추가합니다. 패키지 설치할 때, 자동으로 추가해주기도 합니다.
 ```
   export PATH=~/anaconda/bin:$PATH
@@ -43,8 +43,11 @@
 안되는 이유를 잠깐 구글링 해봤는데, OSX에서 CUDA 7과 cuDNN 6.5가 호환이 되지 않는다고 합니다. [참고](https://groups.google.com/forum/#!topic/caffe-users/7vYcs7VYUX8)
 
 ### 5) Homebrew를 통한 나머지 Dependent 라이브러리 설치
-1. ```brew edit opencv```
-2. 편집기로 opencv.rb가 수정됩니다. brew에서 패키지 관리할 때, 각 패키지별로 내부적으로 사용되는 명령어들 같습니다.
+1. 편집기로 opencv의 formula 설정을 엽니다.
+```
+  brew edit opencv
+```
+2. 편집기로 opencv.rb가 열립니다. brew에서 패키지 관리할 때, 각 패키지별로 내부적으로 사용되는 명령어들 같습니다.
 다음 라인을 찾아서
 ```
   args << "-DPYTHON#{py_ver}_LIBRARY=#{py_lib}/libpython2.7.#{dylib}"
@@ -65,28 +68,31 @@
   brew install --fresh -vd snappy leveldb gflags glog szip lmdb homebrew/science/opencv```
   brew install --build-from-source --with-python --fresh -vd protobuf
 ```
-5. 이 다음 과정에서 삽질을 하였는데... Boost 1.55를 잘(?) 설치해야합니다.
-아래 명령어를 실행한 뒤에 1.55가 설치되는지 확인해보시구요.
+5. Boost 1.55를 잘(?) 설치해야합니다.
+이 과정에서 삽질을 많이 하였는데, 아래 명령어를 실행한 뒤에 1.55가 설치되는지 확인해보시구요.
 다음 두 가지 중 어떤 것을 시도해서 성공했는지, 차이가 뭔지 잘 기억이 나지 않습니다. 워낙 지우고 다시 깔고를 반복하다보니..
 
-1) Hoondy님 블로그의 방법<br>
+1) **Hoondy님 블로그의 방법**
 ```
   brew install --build-from-source --fresh -vd boost boost-python
 ```
-2) 구글링한 방법<br>
+2) **구글링한 방법**
 ```
   brew install --build-from-source --with-python --fresh -vd boost
 ```
 
 ### 6) Caffe 설치
 1. Github에서 caffe를 다운 받습니다.
-```git clone https://github.com/BVLC/caffe.git```
+```
+  git clone https://github.com/BVLC/caffe.git
+```
 2. 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
 ```
-cd caffe
-cp Makefile.config.example Makefile.config
+  cd caffe
+  cp Makefile.config.example Makefile.config
 ```
-3. 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다. PYTHON_INCLUDE를 comment-out하시고, Anaconda python을 위한 설정을 해줍니다.
+3. 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다.
+PYTHON_INCLUDE 이하를 comment-out하시고, Anaconda python을 위한 설정을 해줍니다.
 ```
 # Comment-out 해야하는 부분
 # PYTHON_INCLUDE := /usr/include/python2.7 \
@@ -106,6 +112,18 @@ PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
 # BLAS는 Default 설정을 그대로 둠.(vecLib의 사용 여부는 확인되지 않음.)
 BLAS := atlas
 ```
+5. 최종적으로 컴파일이 되면 이전의 라이브러리들이 성공적으로 설치된 것입니다.
+```
+  make clean
+  make all -j8
+  make test
+```
+
+6. compile된 Caffe가 정상적으로 동작하는지 확인하기 위해 test를 수행합니다.
+```
+  make runtest
+```
+
 
 # Footnotes
 1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
