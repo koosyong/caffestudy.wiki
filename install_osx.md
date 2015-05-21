@@ -1,12 +1,89 @@
-이렇게 하면 됩니다~까지는 아니고, 간단하게 제 mac에서 설치된 사례를 올려놓겠습니다.
-다른 분들의 피드백 및 보완 부탁드립니다.
-
--- garion9013
+이렇게 하면 됩니다~까지는 아니고, 아주 간단하게 제 Mac에서 설치된 사례를 올려놓겠습니다.
+대부분의 설치법은 [hoondy님의 블로그](http://goo.gl/pvVjTh)를 참고했으며,
+저는 중간에 조금 삽질을 하다가 성공한 케이스로, 이렇게 하면 된다고 장담은 할 수 없는 부분이 있습니다.
+다른 고수분들의 피드백 및 보완 부탁드립니다.
 
 ***
 
-# 설치 성공한 환경
+# Caffe 설치 성공한 환경
    * MacBook Pro (Retina, 15-inch, Mid 2014)
    * OSX Yosemite 10.10.2
    * 2.5GHz Intel Core i7
    * Nvidia GeForce GT 750M 2048MB
+
+# 본 문서가 설명하는 Caffe 설정 및 주의사항
+   * GPU 사용가능(cuDNN은 제외<sup>1</sup>)
+   * BLAS 라이브러리로 vecLib 사용(다만, 안정성에 문제가 있다고 알려져 있음.<sup>2</sup>)
+   * Boost 1.55 사용
+
+# 설치 과정
+### 1) Homebrew 설치
+[Homebrew.](http://brew.sh) OSX의 패키지 관리 툴입니다. Mac 유저면 대부분 아실것 같아서 구체적인 설치법은 생략합니다.
+
+### 2) Anaconda 파이썬 설치
+[Anaconda Python.](https://store.continuum.io/cshop/anaconda) 파이썬의 한 종류인데, 여기서 설치되는 hdf5가 Caffe에서 사용된다고 합니다.
+
+1. 사이트 들어가셔서 패키지 다운받고, 홈 폴더에 설치합니다.
+2. .bash_profile에 PATH 추가합니다. 패키지 설치할 때, 자동으로 추가해주기도 합니다.
+```
+  export PATH=~/anaconda/bin:$PATH
+```
+
+### 3) CUDA 7 설치
+1. [Nvidia CUDA 7](https://developer.nvidia.com/cuda-downloads)에서 패키지 다운받고, 설치합니다.
+2. .bash_profile에 PATH 및 Library PATH 추가
+```
+  export DYLD_LIBRARY_PATH=/usr/local/cuda/lib
+  export PATH=/usr/local/cuda/bin:$PATH
+```
+
+### 4) cuDNN 설치
+일단, 저는 설치 해보았으나 CUDA 7과 호환이 되지 않아 예제 프로그램을 돌릴 수가 없었고, 결과적으로는 cuDNN을 사용하지 않았습니다.
+안되는 이유를 얼핏 구글링 해봤는데, OSX에서 CUDA 7과 cuDNN 6.5가 호환이 되지 않는다고 합니다. [참고](https://groups.google.com/forum/#!topic/caffe-users/7vYcs7VYUX8)
+
+### 5) Homebrew를 통한 나머지 Dependent 라이브러리 설치
+1. ```brew edit opencv```
+2. 편집기로 opencv.rb가 나옵니다. brew에서 패키지 관리할 때, 내부적으로 사용되는 명령어들로 추정됩니다.
+다음 라인을 찾아서
+```
+  args << "-DPYTHON#{py_ver}_LIBRARY=#{py_lib}/libpython2.7.#{dylib}"
+  args << "-DPYTHON#{py_ver}_INCLUDE_DIR=#{py_prefix}/include/python2.7"
+```
+아래 처럼 바꿔주시면 됩니다.
+```
+  args << "-DPYTHON_LIBRARY=#{py_prefix}/lib/libpython2.7.dylib"
+  args << "-DPYTHON_INCLUDE_DIR=#{py_prefix}/include/python2.7"
+```
+3. Boost 1.55를 다운받도록 brew의 Formula를 수정합니다.
+```
+  cd /usr/local
+  git checkout a252214 /usr/local/Library/Formula/boost.rb
+```
+4. 일단, boost를 제외한 라이브러리를 설치합니다.
+```
+  brew install --fresh -vd snappy leveldb gflags glog szip lmdb homebrew/science/opencv```
+  brew install --build-from-source --with-python --fresh -vd protobuf
+```
+5. 이 다음 과정에서 삽질을 하였는데... Boost 1.55를 잘(?) 설치해야합니다.
+아래 명령어를 실행한 뒤에 1.55가 설치되는지 확인해보시구요.
+다음 두 가지 중 어떤 것을 시도해서 성공했는지, 차이가 뭔지 잘 모르겠습니다. 지우고 다시 깔고를 반복하다보니..;
+
+1) Hoondy님 블로그의 방법
+```brew install --build-from-source --fresh -vd boost boost-python```
+2) 구글링한 방법
+```brew install --build-from-source --with-python --fresh -vd boost```
+
+6. Caffe 설치
+1. Github에서 caffe를 다운 받습니다.
+```git clone https://github.com/BVLC/caffe.git```
+2. 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
+```
+cd caffe
+cp Makefile.config.example Makefile.config
+```
+3. 같은 디렉토리에서 Makefile.config 설정을 바꿔줍니다.
+
+
+# Footnotes
+1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
+2. Apple에서 기본적으로 제공하는 BLAS 라이브러리입니다. 하지만, caffe repository에서는 vecLib이 약간의 문제가 있다고 합니다. 때문에, 다른 BLAS 라이브러리를 설치하는 방법이 있는데 [hoondy님의 블로그](http://goo.gl/pvVjTh)를 참고하시면 될 것 같습니다.
