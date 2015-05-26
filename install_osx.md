@@ -116,6 +116,7 @@ BLAS := atlas
 ```
   make clean
   make all -j8
+  make pycaffe
   make test
 ```
 
