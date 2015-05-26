@@ -13,15 +13,15 @@
 ```
 
 ### 2. CMakeLists.txt 파일 
-본 예제에서는 (그리고 앞으로도) CMake를 이용해서 프로젝트를 구축할것 입니다. [CMake](http://www.cmake.org/)에 대한 설명은 생략하도록 하겠습니다. 잘 모르셔도 예제가 어렵지 않으니 따라오면서 익히시면 됩니다. 우선 hellocaffe 프로젝트를 정의한 CMakeLists.txt 파일을 열어보겠습니다. 
+본 예제에서는 (그리고 앞으로도) CMake를 이용해서 프로젝트를 구축할것 입니다. [CMake](http://www.cmake.org/)에 대한 설명은 생략하도록 하겠습니다. 잘 모르셔도 예제가 어렵지 않으니 따라오면서 익히시면 됩니다. 우선 hellocaffe 프로젝트를 정의한 [CMakeLists.txt](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/CMakeLists.txt) 파일을 열어보겠습니다. 
 ```      
    cd examples/ex1_hellocaffe
    gedit CMakeLists.txt
 ```
-아래 몇 줄 안되는 정의를 같이 살펴보겠습니다. 
+몇 줄 안되는 정의를 한 줄 한 줄 같이 살펴보겠습니다. 
 ```
    cmake_minimum_required(VERSION 2.8.8)
-
+```
    project (hellocaffe)
 
    find_package(Caffe)
