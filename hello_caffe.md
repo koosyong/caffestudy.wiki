@@ -5,11 +5,11 @@
 (이미 만드신 분은 2번으로 넘어가시면 됩니다.)
 * 작업하고 싶은 위치에서 caffestudy 프로젝트 파일을 복사해 옵니다. 
 ```      
-git clone https://github.com/koosyong/caffestudy.git
+   git clone https://github.com/koosyong/caffestudy.git
 ```
 * caffestudy 폴더가 잘 복사되었나 확인합니다. 
 ```      
-cd caffestudy
+   cd caffestudy
 ```
 
 끝.
