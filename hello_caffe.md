@@ -50,7 +50,9 @@
 
 ## 컴파일 및 프로그램 실행
 ### 1. CMake를 이용해 컴파일 및 빌드하기
-* 원하시는 위치에 build 파일들을 생성할 폴더를 만듭니다. 본 예제에서는 프로젝트 폴더 caffestudy/examples/ex1_hellocaffe 안에 생성한다고 가정합니다. (혹시 나중에 Git으로 소스를 올려주실 분은 build 폴더는 삭제하고 올려주시기 바랍니다.)
+* 원하시는 위치에 build 파일들을 생성할 폴더를 만듭니다. 
+
+    본 예제에서는 프로젝트 폴더 caffestudy/examples/ex1_hellocaffe 안에 생성한다고 가정합니다. (혹시 나중에 Git으로 소스를 올려주실 분은 build 폴더는 삭제하고 올려주시기 바랍니다.)
 ```
    mkdir build & cd build
 ```
