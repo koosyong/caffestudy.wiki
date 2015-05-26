@@ -62,7 +62,7 @@
 ```
    cmake ..
 ```
-    CMakeLists.txt 소스가 다른 곳에 있는 경우는 cmake 다음에 경로를 적어줍니다. 
+   CMakeLists.txt 소스가 다른 곳에 있는 경우는 cmake 다음에 경로를 적어줍니다. 
 ## 소스파일을 살펴봅시다.
 
 ### 
