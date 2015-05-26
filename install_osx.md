@@ -116,7 +116,6 @@ BLAS := atlas
 ```
   make clean
   make all -j8
-  make pycaffe
   make test
 ```
 
@@ -133,6 +132,18 @@ BLAS := atlas
 
   YOU HAVE 2 DISABLED TESTS
 ```
+여기까지 되었으면 성공적입니다.
+
+6. Python에서 caffe를 이용하기위해 빌드해줍니다.
+```
+  make pycaffe
+```
+이후에 Python에서 caffe를 사용하기 위해선 PYTHONPATH 환경 변수에 (설치PATH)/python를 추가해주어야 하고,
+```
+  import caffe
+```
+를 수행해봐서 정상적으로 라이브러리가 import되는지 확인해보시면 됩니다.
+(저 같은 경우에는 /usr/local/Cellar 쪽에 protobuf 등의 라이브러리가 설치되는 바람에 PYTHONPATH를 약간 더 수정해야했습니다.)
 
 # Footnotes
 1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
