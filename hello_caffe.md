@@ -18,18 +18,18 @@
    cd examples/ex1_hellocaffe
    gedit CMakeLists.txt
 ```
-아래 몇 줄 안되는 정의를 살펴보겠습니다. 
+아래 몇 줄 안되는 정의를 같이 살펴보겠습니다. 
 ```
-cmake_minimum_required(VERSION 2.8.8)
+   cmake_minimum_required(VERSION 2.8.8)
 
-project (caffetest)
+   project (hellocaffe)
 
-find_package(Caffe)
-include_directories(${Caffe_INCLUDE_DIRS})
-add_definitions(${Caffe_DEFINITIONS})
+   find_package(Caffe)
+   include_directories(${Caffe_INCLUDE_DIRS})
+   add_definitions(${Caffe_DEFINITIONS})
 
-add_executable(hellocaffe main.cpp)
-target_link_libraries(hellocaffe ${Caffe_LIBRARIES})
+   add_executable(hellocaffe main.cpp)
+   target_link_libraries(hellocaffe ${Caffe_LIBRARIES})
 ```
 
 
