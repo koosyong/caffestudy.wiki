@@ -13,8 +13,7 @@
    * 윈도우즈 (작성자 지원요망)
    * [맥OSX 10.10 (garion9013)](install_osx)
 * 첫 경험
-   * Hello cuda
-   * Hello caffe
+   * [Hello caffe](hello_caffe)
 
 ### [caffe 튜토리얼](caffeTutorial)
 
