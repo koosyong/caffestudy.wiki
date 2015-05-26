@@ -19,16 +19,32 @@
    gedit CMakeLists.txt
 ```
 몇 줄 안되는 정의를 한 줄 한 줄 같이 살펴보겠습니다. 
+* 본 프로젝트를 컴파일 하기 위한 cmake 최소버전을 명시 입니다.  
 ```
    cmake_minimum_required(VERSION 2.8.8)
 ```
+* 프로젝트 이름을 hellocaffe로 정합니다. 
+```
    project (hellocaffe)
-
+```
+* caffe를 설치할 때 자동으로 설정되는 라이브러리 및 헤더파일 페키지를 찾습니다. 
+```
    find_package(Caffe)
+```
+* 본 프로젝트에 caffe 헤더파일이 있는 경로를 삽입합니다. 설치한 플렛폼 별로 caffe 디렉토리 경로는 Caffe package 안에 정의된 Caffe_INCLUDE_DIRS 변수에 저장되어 있습니다. 
+```
    include_directories(${Caffe_INCLUDE_DIRS})
+```
+* 그 외 컴파일에 필요한 사전정의 값들을 읽어옵니다.
+```
    add_definitions(${Caffe_DEFINITIONS})
-
+```
+* 실행파일을 만들 때 필요한 정보를 알려줍니다. 여기서 실행파일 이름은 hellocaffe로 하였고, 실행파일을 생성하기 위한 소스 파일로는 main.cpp 파일이 있습니다.
+```
    add_executable(hellocaffe main.cpp)
+```
+* 프로젝트를 컴파일하고 빌드하기 위한 라이브러리들을 알려줍니다. 이 역시 Caffe package 안에 사전정의된 Caffe_LIBRARIES 변수를 추가하면 됩니다.
+```
    target_link_libraries(hellocaffe ${Caffe_LIBRARIES})
 ```
 
