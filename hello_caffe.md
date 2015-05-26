@@ -76,6 +76,10 @@
    ...
    [100%] Built target hellocaffe
 ```
+* hellocaffe를 실행합니다. 
+```
+   ./hellocaffe
+```
 
 ## 소스파일을 살펴봅시다.
 
