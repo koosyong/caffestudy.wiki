@@ -80,7 +80,13 @@
 ```
    ./hellocaffe
 ```
-
+   
+   다음과 같은 실행결과를 보실 수 있습니다. (아래 1.80006e+06 숫자는 바뀔 수 있습니다.)
+```
+   Size of blob: N=20 K=30 H=40 W=50 C=1200000
+   expected asum of blob: 1.80006e+06
+   asum of blob on cpu: 1.80006e+06
+```
 ## 소스파일을 살펴봅시다.
 
 ### 
