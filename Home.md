@@ -8,7 +8,7 @@
 * GPU 프로그래밍 (NVIDIA CUDA toolkit)
 
 # 공부자료
-* 설치방법
+* [설치방법](install)
    * [우분투 14.04 [ToBeWritten]](install_ubuntu)
    * 윈도우즈 (작성자 지원요망)
    * [맥OSX 10.10 (garion9013)](install_osx)
