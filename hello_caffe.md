@@ -12,10 +12,11 @@
    cd caffestudy
 ```
 
-### 2. ex1_hellocaffe 소스파일 확인
-CMakeLists.txt 파일과 main.cpp 파일을 확인합니다.
+### 2. CMakeLists.txt 파일 
+본 예제에서는 (그리고 앞으로도) CMake를 이용해서 프로젝트를 구축할것 입니다. [CMake](http://www.cmake.org/)에 대한 설명은 생략하도록 하겠습니다. 잘 모르셔도 예제가 어렵지 않으니 따라오면서 익히시면 됩니다. 우선 hellocaffe 프로젝트를 정의한 CMakeLists.txt 파일을 열어보겠습니다. 
 ```      
    cd examples/ex1_hellocaffe
+   gedit CMakeLists.txt
 ```
 
 
