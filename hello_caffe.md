@@ -7,3 +7,11 @@
 ```      
 git clone https://github.com/koosyong/caffestudy.git
 ```
+* caffestudy 폴더가 잘 복사되었나 확인합니다. 
+```      
+cd caffestudy
+```
+
+끝.
+
+### 
