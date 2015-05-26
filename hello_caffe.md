@@ -12,6 +12,10 @@
    cd caffestudy
 ```
 
-끝.
+### 2. ex1_hellocaffe 소스파일 확인
+```      
+   cd examples/ex1_hellocaffe
+```
+
 
 ### 
