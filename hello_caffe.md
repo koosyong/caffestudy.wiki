@@ -13,6 +13,7 @@
 ```
 
 ### 2. ex1_hellocaffe 소스파일 확인
+CMakeLists.txt 파일과 main.cpp 파일을 확인합니다.
 ```      
    cd examples/ex1_hellocaffe
 ```
