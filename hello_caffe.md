@@ -112,4 +112,6 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
 ```
 아래와 같은 화면에서 빌드 파일을 생성할 폴더를 선택합니다. 위에서 생성한 ex1_hellocaffe/build 폴더를 선택하셔도 되고 따로 만드셔도 됩니다.
 ![project configuration](https://github.com/koosyong/caffestudy/blob/master/docs/wiki/ex1_hellocaffe/project.png)
+폴더 선택 후에 configure project 버튼을 누르면, 아래 그림처럼 hellocaffe 이름으로 프로젝트가 열리고, CMakeLists.txt 파일 및 main.cpp 파일을 확인 또는 편집할 수 있습니다.
+![project configuration](https://github.com/koosyong/caffestudy/blob/master/docs/wiki/ex1_hellocaffe/main.png)
 ### 2. main.cpp 파일
