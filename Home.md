@@ -33,7 +33,7 @@
    * 예제 6. ...
 * ...
 
-# [튜토리얼](caffeTutorial)
+# 튜토리얼
 [caffe 튜토리얼](http://caffe.berkeleyvision.org/tutorial/)을 한글화 한 자료로, caffe를 실전에 사용하고자 하는 분들을 위한 자료입니다.
 
 # caffe 기능 분석
