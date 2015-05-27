@@ -99,6 +99,12 @@
 
 ## 소스파일을 살펴봅시다.
 ### 1. 프로젝트 소스 파일 열기
-eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 저는 개인적으로 QtCreator를 선호합니다. 본 예제는 QtCreator를 이용해서 프로젝트 소스 파일을 열어보겠습니다. 다른 툴을 이용하시는 분들은 각자의 툴로 main.cpp 파일을 여신 다음에 2번으로 넘어가시면 됩니다. 
+eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 저는 개인적으로 QtCreator를 선호합니다. 본 예제는 QtCreator를 이용해서 프로젝트 소스 파일을 열어보겠습니다. (다른 툴을 이용하시는 분들은 각자의 툴로 main.cpp 파일을 여신 다음에 2번으로 넘어가시면 됩니다.)
+
+* 우분투에서 QtCreator 설치하기
+```
+   sudo apt-get install qtcreator
+```
+   다른 운영체제 QtCreator는 [여기](https://www.qt.io/download-open-source/)서 다운 받으실 수 있습니다. 
 
 ### 2. main.cpp 파일
