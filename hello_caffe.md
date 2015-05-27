@@ -106,5 +106,9 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
    sudo apt-get install qtcreator
 ```
    다른 운영체제 QtCreator는 [여기](https://www.qt.io/download-open-source/)서 다운 받으실 수 있습니다. 
-
+* 프로젝트 열기
+   ex1_hellocaffe 폴더로 이동하신 후에 아래처럼 프로젝트를 엽니다.
+```
+   qtcreator CMakeLists.txt
+```
 ### 2. main.cpp 파일
