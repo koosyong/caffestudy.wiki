@@ -6,7 +6,7 @@
 
 # 2. 한글 설치 가이드 (CPU 버젼)
 
-## Caffe 설치 성공한 환경
+* Caffe 설치 성공한 환경
    * AWS(Amazon Web Service) EC2 인스턴스 (g2.xlarge)
    * Ubuntu 14.04
    * CPU (모델명 미조사)
@@ -56,16 +56,16 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 
 # 3. 한글 설치 가이드 (GPU 버젼)
 
-## Caffe 설치 성공한 환경
+* Caffe 설치 성공한 환경
    * AWS(Amazon Web Service) EC2 GPU 지원 인스턴스 (g2.xlarge)
    * Ubuntu 14.04
 
 > 리눅스에 익숙하지 않다면, 모든 명령의 앞에서 sudo를 넣기를 권장합니다.
-   
+
 * 우분투를 설치한다. (Kubuntu 권유)
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
 * 빌드 에센셜 설치:
-  * `sudo apt-get install build-essential
+  * `sudo apt-get install build-essential`
 ## CUDA 설치 
 * 참고 : http://tleyden.github.io/blog/2014/10/25/cuda-6-dot-5-on-aws-gpu-instance-running-ubuntu-14-dot-04/
 * CUDA Installer 설치
