@@ -110,5 +110,6 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
 ```
    qtcreator CMakeLists.txt
 ```
-
+아래와 같은 화면에서 빌드 파일을 생성할 폴더를 선택합니다. 
+![project configuration](https://github.com/koosyong/caffestudy/blob/master/docs/wiki/ex1_hellocaffe/project.png)
 ### 2. main.cpp 파일
