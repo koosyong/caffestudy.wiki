@@ -46,7 +46,7 @@
 * Featue extraction
 * Image categorization
 * Robotics
-...
+* ...
 
 
 ***
