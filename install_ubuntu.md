@@ -65,8 +65,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * 우분투를 설치한다. (Kubuntu 권유)
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
 * 빌드 에센셜 설치:
-  * `sudo apt-get install build-essential`
-
+  * `sudo apt-get install build-essential
 ## CUDA 설치 
 * 참고 : http://tleyden.github.io/blog/2014/10/25/cuda-6-dot-5-on-aws-gpu-instance-running-ubuntu-14-dot-04/
 * CUDA Installer 설치
@@ -84,14 +83,10 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * 빠져나와 아래를 설치함:
   * `sudo apt-get install linux-image-extra-virtual`
 * grub 변경을 물으면 “choose package maintainers version”를 선택.
-
 * Reboot:
   * `reboot`
-
 ## nouveau 해제 (Disable)
-
 * nvidia 커널 모듈과 충돌 일으키므로 명시적으로 해제해줘야 함
-
 * 파일을 연다. (주의. 리눅스 기본 문서 편집기 vi의 사용법을 알아야 합니다.)
   * `vi /etc/modprobe.d/blacklist-nouveau.conf`
 * 다음을 추가시킨다.
@@ -101,15 +96,12 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `alias nouveau off`
   * `alias lbm-nouveau off`
 * 파일 저장하고 나옴.
-
 * 커널 Nouveau를 해제함:
   * `echo options nouveau modeset=0 | sudo tee -a /etc/modprobe.d/nouveau-kms.conf`
 * 리부트함:
   * `update-initramfs -u`
   * `reboot`
-
 ## 다시 반복하기
-
 * 커널 소스 다운로드하고 설치하기:
   * `sudo apt-get install linux-source`
   * `sudo apt-get install linux-headers-3.13.0-37-generic`
