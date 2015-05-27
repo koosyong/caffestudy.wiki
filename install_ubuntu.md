@@ -55,10 +55,9 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 # 3. 한글 설치 가이드 (GPU 버젼)
 
 ## Caffe 설치 성공한 환경
-   * AWS(Amazon Web Service) EC2 인스턴스 (g2.xlarge)
+   * AWS(Amazon Web Service) EC2 GPU 지원 인스턴스 (g2.xlarge)
    * Ubuntu 14.04
-   * CPU (모델명 미조사)
-
+   
 * 우분투를 설치한다. (Kubuntu 권유)
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
 * 빌드 에센셜 설치:
