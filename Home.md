@@ -10,7 +10,7 @@
 # 공부자료
 * [설치방법](install)
    * [우분투 14.04](install_ubuntu)
-   * 윈도우즈 (install_window)
+   * [윈도우즈] (install_window)
    * [맥OSX 10.10 (garion9013)](install_osx)
 * 첫 경험
    * [Hello caffe](hello_caffe)
