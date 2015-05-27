@@ -1,10 +1,10 @@
-1. 영문 설치 가이드
+## 1. 영문 설치 가이드
 
 [우분투 14.04에서의 Caffe 설치 (영어)](https://github.com/BVLC/caffe/wiki/Ubuntu-14.04-VirtualBox-VM)
 
 안내: CPU 사용자를 위한 안내이며 본문 중 Install build essentials: 부분 이후 바로 Install dependencies:부터 수행해나가야 함
 
-2. 한글 설치 가이드 (CPU 버젼)
+## 2. 한글 설치 가이드 (CPU 버젼)
 
 # Caffe 설치 성공한 환경
    * AWS(Amazon Web Service) EC2 인스턴스 (g2.xlarge)
@@ -52,3 +52,6 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `./examples/mnist/train_lenet.sh`
   * 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
 
+## 3. 한글 설치 가이드 (GPU 버젼)
+
+추후 작성 예정...
