@@ -7,10 +7,10 @@ wiki page 작성이 처음이라, 편집이 조금 부족할 수 있음을 양�
 해당 프로젝트임을 알려드립니다.
 
 1. 요구사항
- Windows 64-bit
- MS Visual Studio 2012
- CUDA toolkit 6.5
- Other dependencies
+Windows 64-bit
+MS Visual Studio 2012
+CUDA toolkit 6.5
+Other dependencies
 
 요구사항이 개인적인 생각으론 조금 까다롭습니다.
 저는 Win 7 64bit에서 진행하였고 VS2012는 일단 평가판을 받아서 사용하였습니다.
