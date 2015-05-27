@@ -9,10 +9,10 @@
 
 # 공부자료
 * [설치방법](install)
-   * [우분투 14.04](install_ubuntu) [neuralix](@neuralix)
-   * [윈도우즈](install_window) [HotaekHan](@HotaekHan)
-   * [맥OSX 10.10](install_osx) [garion9013](@garion9013)
-* [Hello caffe](hello_caffe) [koosyong](@koosyong)
+   * [우분투 14.04](install_ubuntu) _[neuralix](@neuralix)_
+   * [윈도우즈](install_window) _[HotaekHan](@HotaekHan)_
+   * [맥OSX 10.10](install_osx) _[garion9013](@garion9013)_
+* [Hello caffe](hello_caffe) _[koosyong](@koosyong)_
    * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/hello_caffe#준비)
    * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#실행)
    * [소스파일을 살펴봅시다](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
