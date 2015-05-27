@@ -118,6 +118,7 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
 
 ### 2. main.cpp 파일
 그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
+
 * 헤더파일 및 선언부
 ```
    #include <stdio.h>
