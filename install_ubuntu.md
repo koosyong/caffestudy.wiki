@@ -62,65 +62,65 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
 * 빌드 에센셜 설치:
   * `sudo apt-get install build-essential`
-## CUDA 설치
+## CUDA 설치 (참고 : http://tleyden.github.io/blog/2014/10/25/cuda-6-dot-5-on-aws-gpu-instance-running-ubuntu-14-dot-04/ )
 * CUDA Installer 설치
-  * wget http://developer.download.nvidia.com/compute/cuda/6_5/rel/installers/cuda_6.5.14_linux_64.run
+  * `wget http://developer.download.nvidia.com/compute/cuda/6_5/rel/installers/cuda_6.5.14_linux_64.run`
 * 압축해제
-  * chmod +x cuda_6.5.14_linux_64.run
-  * mkdir nvidia_installers
-  * ./cuda_6.5.14_linux_64.run -extract=`pwd`/nvidia_installers
+  * `chmod +x cuda_6.5.14_linux_64.run`
+  * `mkdir nvidia_installers`
+  * `./cuda_6.5.14_linux_64.run -extract=`pwd`/nvidia_installers`
 * Nvidia driver installer 실행:
-  * cd nvidia_installers
-  * ./NVIDIA-Linux-x86_64-340.29.run
+  * `cd nvidia_installers`
+  * `./NVIDIA-Linux-x86_64-340.29.run`
 * 다음과 같은 화면을 보게 됨. (이미지: http://tleyden-misc.s3.amazonaws.com/blog_images/install_cuda.png )
 * 다음 에러를 만나게 됨:
-  * Unable to load the kernel module 'nvidia.ko'.  This happens most frequently when this kernel module was built against the wrong or improperly configured kernel sources, with a version of gcc that differs from the one used to build the target kernel, or if a driver such as rivafb, nvidiafb, or nouveau is present and prevents the NVIDIA kernel module from obtaining ownership of the NVIDIA graphics device(s), or no NVIDIA GPU installed in this system is supported by this NVIDIA Linux graphics driver release. Please see the log entries 'Kernel module load error' and 'Kernel messages' at the end of the file '/var/log/nvidia-installer.log' for more information.
+  * `Unable to load the kernel module 'nvidia.ko'.  This happens most frequently when this kernel module was built against the wrong or improperly configured kernel sources, with a version of gcc that differs from the one used to build the target kernel, or if a driver such as rivafb, nvidiafb, or nouveau is present and prevents the NVIDIA kernel module from obtaining ownership of the NVIDIA graphics device(s), or no NVIDIA GPU installed in this system is supported by this NVIDIA Linux graphics driver release. Please see the log entries 'Kernel module load error' and 'Kernel messages' at the end of the file '/var/log/nvidia-installer.log' for more information.`
 * 빠져나와 아래를 설치함:
-  * sudo apt-get install linux-image-extra-virtual
+  * `sudo apt-get install linux-image-extra-virtual`
 * grub 변경을 물으면 “choose package maintainers version”를 선택.
 
 * Reboot:
-  * reboot
+  * `reboot`
 
 ## nouveau 해제 (Disable)
 
 * nvidia 커널 모듈과 충돌 일으키므로 명시적으로 해제해줘야 함
 
 * 파일을 연다. (주의. 리눅스 기본 문서 편집기 vi에 익숙해야 합니다.)
-  * vi /etc/modprobe.d/blacklist-nouveau.conf
+  * `vi /etc/modprobe.d/blacklist-nouveau.conf`
 * 다음을 추가시킨다.
-  * blacklist nouveau
-  * blacklist lbm-nouveau
-  * options nouveau modeset=0
-  * alias nouveau off
-  * alias lbm-nouveau off
+  * `blacklist nouveau`
+  * `blacklist lbm-nouveau`
+  * `options nouveau modeset=0`
+  * `alias nouveau off`
+  * `alias lbm-nouveau off`
 * 파일 저장.
 
 * 커널 Nouveau를 해제함:
-  * echo options nouveau modeset=0 | sudo tee -a /etc/modprobe.d/nouveau-kms.conf
+  * `echo options nouveau modeset=0 | sudo tee -a /etc/modprobe.d/nouveau-kms.conf`
 * 리부트함:
-  *  update-initramfs -u
-  * reboot
+  * `update-initramfs -u`
+  * `reboot`
 
 ## 다시 반복하기
 
 * 커널 소스 다운로드하고 설치하기:
-  * apt-get install linux-source
-  * apt-get install linux-headers-3.13.0-37-generic
+  * `apt-get install linux-source`
+  * `apt-get install linux-headers-3.13.0-37-generic`
 * Nvidia driver installer를 다시 실행:
-  * cd nvidia_installers
-  * ./NVIDIA-Linux-x86_64-340.29.run
+  * `cd nvidia_installers`
+  * `./NVIDIA-Linux-x86_64-340.29.run`
 * nvidia 커널 모듈의 로드:
-  * modprobe nvidia
+  * `modprobe nvidia`
 * CUDA + samples 인스톨러 실행:
-  * ./cuda-linux64-rel-6.5.14-18749181.run
-  * ./cuda-samples-linux-6.5.14-18745345.run
+  * `./cuda-linux64-rel-6.5.14-18749181.run`
+  * `./cuda-samples-linux-6.5.14-18745345.run`
 * CUDA 정상설치 여부 검사:
-  * cd /usr/local/cuda/samples/1_Utilities/deviceQuery
-  * make
-  * ./deviceQuery   
+  * `cd /usr/local/cuda/samples/1_Utilities/deviceQuery`
+  * `make`
+  * `./deviceQuery  ` 
 * 다음 출력 메시지가 나와야 함:
-  * deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 6.5, CUDA Runtime Version = 6.5, NumDevs = 1, Device0 = GRID K520 Result = PASS
+  * `deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 6.5, CUDA Runtime Version = 6.5, NumDevs = 1, Device0 = GRID K520 Result = PASS
 ## 이상으로 GPU 관련 설치 완료. 이제 CPU 부분과 동일한 설치
 * 의존성 라이브러리 설치:
   * `sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev protobuf-compiler gfortran libjpeg62 libfreeimage-dev libatlas-base-dev git python-dev python-pip libgoogle-glog-dev libbz2-dev libxml2-dev libxslt-dev libffi-dev libssl-dev libgflags-dev liblmdb-dev python-yaml`
