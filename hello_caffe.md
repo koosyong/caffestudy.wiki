@@ -133,7 +133,7 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
    typedef double Dtype;
 ```
 
-⋅⋅⋅앞에서 `CMakeLists.txt` 파일에 헤더파일 경로를 추가했기 때문에, caffe관련 헤더파일은 `caffe/` 로 시작하면 됩니다. 그 외 `caffe`, `std` 라이브러리를 위한 `namespace`를 지정하고, 데이터 타입 (`Dtype`) 으로는 `double` 을 사용합니다. caffe 라이브러리는 템플릿으로 구성되어 있어서 이와 같이 임의의 데이터 형태를 선언하고 사용할 수 있습니다.
+   앞에서 `CMakeLists.txt` 파일에 헤더파일 경로를 추가했기 때문에, caffe관련 헤더파일은 `caffe/` 로 시작하면 됩니다. 그 외 `caffe`, `std` 라이브러리를 위한 `namespace`를 지정하고, 데이터 타입 (`Dtype`) 으로는 `double` 을 사용합니다. caffe 라이브러리는 템플릿으로 구성되어 있어서 이와 같이 임의의 데이터 형태를 선언하고 사용할 수 있습니다.
 * blob 생성
 ```
     Blob<Dtype>* const blob = new Blob<Dtype>(20, 30, 40, 50);
@@ -165,20 +165,3 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
     cout<<"expected asum of blob: "<<expected_asum<<endl;
     cout<<"asum of blob on cpu: "<<blob->asum_data()<<endl;
 ```
-
-1. First ordered list item
-2. Another item
-⋅⋅* Unordered sub-list. 
-1. Actual numbers don't matter, just that it's a number
-⋅⋅1. Ordered sub-list
-4. And another item.
-
-⋅⋅⋅You can have properly indented paragraphs within list items. Notice the blank line above, and the leading spaces (at least one, but we'll use three here to also align the raw Markdown).
-
-⋅⋅⋅To have a line break without a paragraph, you will need to use two trailing spaces.⋅⋅
-⋅⋅⋅Note that this line is separate, but within the same paragraph.⋅⋅
-⋅⋅⋅(This is contrary to the typical GFM line break behaviour, where trailing spaces are not required.)
-
-* Unordered list can use asterisks
-- Or minuses
-+ Or pluses
