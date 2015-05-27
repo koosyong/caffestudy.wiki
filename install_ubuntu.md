@@ -55,3 +55,5 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 ## 3. 한글 설치 가이드 (GPU 버젼)
 
 추후 작성 예정...
+
+>> Anaconda는 Path 설정이 능숙하신 분이 아니면 Caffe 활용용도에 있어 설치를 권장하지 않습니다.
