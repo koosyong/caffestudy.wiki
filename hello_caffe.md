@@ -154,7 +154,7 @@ blob은 number N x channel K x height H x width W 로 구성된 4차원 배열�
 
 앞의 예제에서는 `blob`은 생성된 blob의 주소값을 가지므로, `blob`이 잘 생성되었다면 null이 아닌 값을 가지므로 `if(blob)`으로 생성여부를 검사할 수 있습니다. 
 
-생성된 blob의 각 차원 영역의 크기는 `num()`,`channels()`, `height()`, `width()`으로 얻을 수 있으며, 볼륨(N x K x H x W)은 'count()'으로 받습니다.
+생성된 blob의 각 차원 영역의 크기는 `num()`,`channels()`, `height()`, `width()`으로 얻을 수 있으며, 볼륨(N x K x H x W)은 `count()`으로 받습니다.
 
 * filler를 이용한 blob 데이터 초기화
 ```
