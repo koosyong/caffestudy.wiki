@@ -14,8 +14,8 @@
    * [맥OSX 10.10 (garion9013)](install_osx)
 * [Hello caffe](hello_caffe)
    * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/hello_caffe#준비)
-   * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#컴파일 및 프로그램 실행)
-   * [소스파일을 살펴봅시다]((https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일을 살펴봅시다)
+   * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#실행)
+   * [소스파일을 살펴봅시다]((https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
 * caffe 자료구조
    * Blob 이란?
    * 예제 1. 렌덤 데이터 생성
