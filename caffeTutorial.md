@@ -1,1 +1,0 @@
-이 페이지는 원본 [caffe tutorial](http://caffe.berkeleyvision.org/tutorial/)을 한글화 한 자료입니다.
