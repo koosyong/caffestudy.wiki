@@ -8,7 +8,7 @@
 * GPU 프로그래밍?
 
 # 실습자료
-실습 예제를 통해 caffe를 처음 배우고자 하는 분들을 위해...
+실습 예제를 통해 caffe를 처음 배우고자 하는 분들을 위한 자료 입니다. 
 * [설치방법](install)
    * [우분투 14.04](install_ubuntu) (_[neuralix](@neuralix)_)
    * [윈도우즈](install_window) (_[HotaekHan](@HotaekHan)_)
@@ -34,7 +34,7 @@
 * ...
 
 # [튜토리얼](caffeTutorial)
-[caffe 튜토리얼](http://caffe.berkeleyvision.org/tutorial/)을 한글화 한 자료로, caffe를 실전에 사용하고자 하는 분들을 위해...
+[caffe 튜토리얼](http://caffe.berkeleyvision.org/tutorial/)을 한글화 한 자료로, caffe를 실전에 사용하고자 하는 분들을 위한 자료입니다.
 
 # caffe 기능 분석
 [caffe 오픈소스](https://github.com/BVLC/caffe) 분석을 위해 [test 파일들](https://github.com/BVLC/caffe/tree/master/src/caffe/test)을 분석하고 독립된 예제로 만들어 설명하는 작업입니다. caffe를 좀 더 깊게 알길 원하시는 지원자 분들 모집합니다.
