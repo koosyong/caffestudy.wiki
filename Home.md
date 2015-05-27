@@ -8,7 +8,7 @@
 * GPU 프로그래밍?
 
 # 실습자료
-실습 예제를 통해 caffe를 처음 배우고자 하는 분들을 위한 자료 입니다. 
+실습 예제를 통해 caffe를 이용한 deep learning을 처음 배우고자 하는 분들을 위한 자료 입니다. 
 * [설치방법](install)
    * [우분투 14.04](install_ubuntu) (_[neuralix](@neuralix)_)
    * [윈도우즈](install_window) (_[HotaekHan](@HotaekHan)_)
