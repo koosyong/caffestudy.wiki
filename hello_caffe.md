@@ -117,3 +117,18 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
 > QtCreator Tip: Compile & Build는 Ctrl+B, 생성된 프로그램 실행은 Ctrl+R 입니다. 
 
 ### 2. main.cpp 파일
+그럼 이제 hellocaffe 예제에 사용된 소스코드를 차례로 살펴보도록 하겠습니다. 
+* 헤더파일 및 선언부
+```
+#include <stdio.h>
+
+#include "caffe/caffe.hpp"
+#include "caffe/util/io.hpp"
+#include "caffe/blob.hpp"
+#include "caffe/common.hpp"
+#include "caffe/filler.hpp"
+
+using namespace caffe;
+using namespace std;
+typedef double Dtype;
+```
