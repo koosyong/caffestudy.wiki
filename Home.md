@@ -32,9 +32,9 @@
    * 예제 6. ...
 * ...
 
-### [caffe 튜토리얼](caffeTutorial)
+### [튜토리얼](caffeTutorial)
 
-### [caffe test 따라하기](caffeTest)
+### [caffe 기능 분석하기](caffeTest)
 
 
 ### caffe를 활용해 봅시다.
