@@ -14,10 +14,6 @@
    * [맥OSX 10.10 (garion9013)](install_osx)
 * 첫 경험
    * [Hello caffe](hello_caffe)
-
-### [caffe 튜토리얼](caffeTutorial)
-
-### caffe 소스를 파해쳐 봅시다.
 * caffe 자료구조
    * Blob 이란?
    * 예제 1. 렌덤 데이터 생성
@@ -33,6 +29,8 @@
 * Net 이란?
    * 예제 6. ...
 * ...
+
+### [caffe 튜토리얼](caffeTutorial)
 
 ### [caffe test 따라하기](caffeTest)
 
