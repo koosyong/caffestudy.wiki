@@ -41,7 +41,7 @@
 * [caffe test 파일 목록 및 분류](caffeTest)
 
 # caffe 응용 사례
-다양한 응용 사례를 모집합니다. 
+다양한 응용 사례를 모집합니다. 소스 코드 및 간단한 설명과 사용법을 같이 올려주시면 감사하겠습니다.
 * Object detection
 * Featue extraction
 * Image categorization
