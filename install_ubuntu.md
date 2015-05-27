@@ -52,7 +52,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `./data/mnist/get_mnist.sh`
   * `./examples/mnist/create_mnist.sh`
   * `./examples/mnist/train_lenet.sh`
-* 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
+  * 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
 
 # 3. 한글 설치 가이드 (GPU 버젼)
 
@@ -155,6 +155,6 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `./data/mnist/get_mnist.sh`
   * `./examples/mnist/create_mnist.sh`
   * `./examples/mnist/train_lenet.sh`
-* 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
+  * 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
 
 > 미주. Anaconda는 Path 설정이 능숙하신 분이 아니면 Caffe 활용용도에 있어 설치를 권장하지 않습니다.
