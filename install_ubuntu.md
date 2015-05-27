@@ -1,1 +1,1 @@
-우분투에서 caffe 설치하기
+[우분투 14.04에서의 Caffe 설치 (영어)](https://github.com/BVLC/caffe/wiki/Ubuntu-14.04-VirtualBox-VM)
