@@ -11,6 +11,8 @@
    * Ubuntu 14.04
    * CPU (모델명 미조사)
 
+> 리눅스에 익숙하지 않다면, 모든 명령의 앞에서 sudo를 넣기를 권장합니다.
+
 * 우분투를 설치한다. (Kubuntu 권유)
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
 * 빌드 에센셜 설치:
@@ -107,16 +109,16 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 ## 다시 반복하기
 
 * 커널 소스 다운로드하고 설치하기:
-  * `apt-get install linux-source`
-  * `apt-get install linux-headers-3.13.0-37-generic`
+  * `sudo apt-get install linux-source`
+  * `sudo apt-get install linux-headers-3.13.0-37-generic`
 * Nvidia driver installer를 다시 실행:
   * `cd nvidia_installers`
-  * `./NVIDIA-Linux-x86_64-340.29.run`
+  * `sudo ./NVIDIA-Linux-x86_64-340.29.run`
 * nvidia 커널 모듈의 로드:
   * `modprobe nvidia`
 * CUDA + samples 인스톨러 실행:
-  * `./cuda-linux64-rel-6.5.14-18749181.run`
-  * `./cuda-samples-linux-6.5.14-18745345.run`
+  * `sudo ./cuda-linux64-rel-6.5.14-18749181.run`
+  * `sudo ./cuda-samples-linux-6.5.14-18745345.run`
 * CUDA 정상설치 여부 검사:
   * `cd /usr/local/cuda/samples/1_Utilities/deviceQuery`
   * `make`
