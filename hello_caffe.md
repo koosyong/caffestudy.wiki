@@ -164,6 +164,9 @@ blob은 number N x channel K x height H x width W 로 구성된 4차원 배열�
     UniformFiller<Dtype> filler(filler_param);
     filler.Fill(blob);
 ```
+
+filler 역시 다음 예제에서 더 자세히 설명할텐데요, 여기서는 생성된 blob에 임의의 초기값을 할당하는데 사용하였습니다. `UniformFiller`는 주어진 영역 (-3~3) 안에서 균일하게 임의의 값을 생성(균일분포에서 각 값을 샘플링)하여 blob을 모든 요소값을 채웁니다. 
+
 * blob 절대값 합 계산
 ```
     Dtype expected_asum = 0;
@@ -174,3 +177,7 @@ blob은 number N x channel K x height H x width W 로 구성된 4차원 배열�
     cout<<"expected asum of blob: "<<expected_asum<<endl;
     cout<<"asum of blob on cpu: "<<blob->asum_data()<<endl;
 ```
+
+blob은 cpu 또는 gpu 상에서 여러가지 연산을 할 수 있는 기능을 제공합니다. 위의 예제는 blob의 데이터를 불러와서 (`blob->cpu_data();`) 각 요소의 절대값을 모두 합한 `expected_asum` 값과, blob에서 제공하는 절대값의 합을 구하는 기능 (`blob->asum_data()`)을 이용한 결과가 같다는 것을 보입니다. 
+
+위의 예제에서, `blob->cpu_data();`에서 왜 cpu를 명시하는지, 그럼 gpu 위에서는 어떻게 계산을 하는지, cpu와 gpu의 계산 속도 차이는 얼마나 되는지 등이 궁금하시죠? 그건 다음 예제에서 blob의 다른 기능들과 함께 설명하도록 하겠습니다. 
