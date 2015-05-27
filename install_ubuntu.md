@@ -30,7 +30,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * `Makefile.config`을 복사해 생성함:
   * `cp Makefile.config.example Makefile.config`
   * `nano Makefile.config`
-    * 다음이 있는 줄을 찾아 #를 지워 주석을 풀어줌 `# CPU_ONLY := 1`  (In a virtual machine we do not have access to the the GPU)
+    * 다음이 있는 줄을 찾아 #를 지워 주석을 풀어줌 `# CPU_ONLY := 1`
     * `PYTHON_INCLUDE`의 밑에서, `/usr/lib/python2.7/dist-packages/numpy/core/include`를 다음으로 바꿔줌. `/usr/local/lib/python2.7/dist-packages/numpy/core/include` (i.e. `/local`를 더해주는 것.)
 * Caffe 컴파일:
   * `make pycaffe`
@@ -122,7 +122,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `make`
   * `./deviceQuery  ` 
 * 다음 출력 메시지가 나와야 함:
-  * `deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 6.5, CUDA Runtime Version = 6.5, NumDevs = 1, Device0 = GRID K520 Result = PASS
+  * `deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 6.5, CUDA Runtime Version = 6.5, NumDevs = 1, Device0 = GRID K520 Result = PASS'
 ## 이상으로 GPU 관련 설치 완료. 이제 CPU 부분과 동일한 설치
 * 의존성 라이브러리 설치:
   * `sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev protobuf-compiler gfortran libjpeg62 libfreeimage-dev libatlas-base-dev git python-dev python-pip libgoogle-glog-dev libbz2-dev libxml2-dev libxslt-dev libffi-dev libssl-dev libgflags-dev liblmdb-dev python-yaml`
@@ -138,8 +138,8 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `sudo ln -s /usr/local/lib/python2.7/dist-packages/numpy/core/include/numpy/ /usr/local/include/python2.7/numpy`
 * `Makefile.config`을 복사해 생성함:
   * `cp Makefile.config.example Makefile.config`
-  * `nano Makefile.config`
-    * 다음이 있는 줄을 찾아 #를 지워 주석을 풀어줌 `# CPU_ONLY := 1`  (In a virtual machine we do not have access to the the GPU)
+  * `vi Makefile.config` (GUI환경의 터미널이라면 'nano Makefile.config`)
+    * 다음이 있는 줄을 찾아 #를 지워 주석을 확인함 `# CPU_ONLY := 1`
     * `PYTHON_INCLUDE`의 밑에서, `/usr/lib/python2.7/dist-packages/numpy/core/include`를 다음으로 바꿔줌. `/usr/local/lib/python2.7/dist-packages/numpy/core/include` (i.e. `/local`를 더해주는 것.)
 * Caffe 컴파일:
   * `make pycaffe`
