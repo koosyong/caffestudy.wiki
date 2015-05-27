@@ -12,8 +12,8 @@
    * [우분투 14.04](install_ubuntu)
    * [윈도우즈 (HotaekHan)] (install_window)
    * [맥OSX 10.10 (garion9013)](install_osx)
-* 첫 경험
-   * [Hello caffe](hello_caffe)
+* [Hello caffe](hello_caffe)
+   * 
 * caffe 자료구조
    * Blob 이란?
    * 예제 1. 렌덤 데이터 생성
