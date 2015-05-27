@@ -4,15 +4,15 @@
 ***
 
 # 소개
-* [caffe란?](intro_caffe) 기여자:[koosyong](@koosyong)
+* [caffe란?](intro_caffe) ctrb:[koosyong](@koosyong)
 * GPU 프로그래밍 (NVIDIA CUDA toolkit)
 
 # 공부자료
 * [설치방법](install)
-   * [우분투 14.04](install_ubuntu) 기여자:[neuralix](@neuralix)
-   * [윈도우즈](install_window) 기여자:[HotaekHan](@HotaekHan)
-   * [맥OSX 10.10](install_osx) 기여자:[garion9013](@garion9013)
-* [Hello caffe](hello_caffe) 기여자:[koosyong](@koosyong)
+   * [우분투 14.04](install_ubuntu) ctrb:[neuralix](@neuralix)
+   * [윈도우즈](install_window) ctrb:[HotaekHan](@HotaekHan)
+   * [맥OSX 10.10](install_osx) ctrb:[garion9013](@garion9013)
+* [Hello caffe](hello_caffe) ctrb:[koosyong](@koosyong)
    * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/hello_caffe#준비)
    * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#실행)
    * [소스파일을 살펴봅시다](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
