@@ -17,19 +17,25 @@
    * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/hello_caffe#준비)
    * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#실행)
    * [소스파일을 살펴봅시다](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
-* caffe 자료구조
-   * Blob 이란?
-   * 예제 1. 렌덤 데이터 생성
-* GPU를 이용해 봅시다.
-   * caffe가 지원하는 Math function 들
-   * 예제 2. GPU 또는 CPU 에서 연산하기
-* 데이터셋 읽어오기
+* Blob
+   * 예제 파일 준비
+   * 렌덤 데이터 생성
+   * 데이터 접근 및 할당
+   * CPU/GPU 동기화
+   * Blob 연산
+* MNIST 데이터셋 읽어오기
+   * MNIST dataset 
    * lmdb
-   * 예제 3. MNIST dataset 
-   * 예제 4. Nearest Neighbor Classification
-* Layer 란? 
-   * 예제 5. Multinomial logistic regression
-* Net 이란?
+   * 파이선을 이용한 데이터 시각화
+* MNIST 분류기 만들어 보기
+   * Nearest Neighbor Classifier
+   * Linear regression
+   * Multinomial logistic regression
+* Layer
+   * Forward
+   * Backward
+   * MNIST classification
+* Net
    * 예제 6. ...
 * ...
 
