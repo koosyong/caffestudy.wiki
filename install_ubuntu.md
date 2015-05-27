@@ -62,7 +62,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
 * 빌드 에센셜 설치:
   * `sudo apt-get install build-essential`
-### CUDA 설치
+## CUDA 설치
 * CUDA Installer 설치
   * wget http://developer.download.nvidia.com/compute/cuda/6_5/rel/installers/cuda_6.5.14_linux_64.run
 * 압축해제
@@ -81,7 +81,8 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 
 * Reboot:
   * reboot
-### nouveau 해제 (Disable)
+
+## nouveau 해제 (Disable)
 
 * nvidia 커널 모듈과 충돌 일으키므로 명시적으로 해제해줘야 함
 
@@ -100,7 +101,8 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * 리부트함:
   *  update-initramfs -u
   * reboot
-### 다시 반복하기
+
+## 다시 반복하기
 
 * 커널 소스 다운로드하고 설치하기:
   * apt-get install linux-source
@@ -119,7 +121,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * ./deviceQuery   
 * 다음 출력 메시지가 나와야 함:
   * deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 6.5, CUDA Runtime Version = 6.5, NumDevs = 1, Device0 = GRID K520 Result = PASS
-### 이상으로 GPU 관련 설치 완료. 이제 CPU 부분과 동일한 설치
+## 이상으로 GPU 관련 설치 완료. 이제 CPU 부분과 동일한 설치
 * 의존성 라이브러리 설치:
   * `sudo apt-get install -y libprotobuf-dev libleveldb-dev libsnappy-dev libopencv-dev libboost-all-dev libhdf5-serial-dev protobuf-compiler gfortran libjpeg62 libfreeimage-dev libatlas-base-dev git python-dev python-pip libgoogle-glog-dev libbz2-dev libxml2-dev libxslt-dev libffi-dev libssl-dev libgflags-dev liblmdb-dev python-yaml`
   * `sudo easy_install pillow`
