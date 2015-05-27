@@ -39,7 +39,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * ImageNet Caffe 모델과 레이블 파일을 다운로드함:
   * `./scripts/download_model_binary.py models/bvlc_reference_caffenet`
   * `./data/ilsvrc12/get_ilsvrc_aux.sh`
-* [옵션] `python/classify.py` 파일의 안에 `--print_results` 옵션을 추가해줌
+* [비필수] `python/classify.py` 파일의 안에 `--print_results` 옵션을 추가해줌
   * 이때, `https://github.com/jetpacapp/caffe/blob/master/python/classify.py` (version from 2014-07-18) 를  `https://github.com/BVLC/caffe/blob/master/python/classify.py`와 비교하며 참고함
 * 새끼고양이 이미지에 대해 ImageNet 모델을 돌려 설치가 잘 되었는지를 검사함:
   * `cd ~/caffe` (or whatever you called your Caffe directory)
