@@ -4,7 +4,7 @@
 ***
 
 # 소개
-* [caffe란?](intro_caffe)      [koosyong](@koosyong)
+* [caffe란?](intro_caffe)      >[koosyong](@koosyong)
 * GPU 프로그래밍 (NVIDIA CUDA toolkit)
 
 # 공부자료
