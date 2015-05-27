@@ -88,7 +88,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 
 * nvidia 커널 모듈과 충돌 일으키므로 명시적으로 해제해줘야 함
 
-* 파일을 연다. (주의. 리눅스 기본 문서 편집기 vi에 익숙해야 합니다.)
+* 파일을 연다. (주의. 리눅스 기본 문서 편집기 vi의 사용법을 알아야 합니다.)
   * `vi /etc/modprobe.d/blacklist-nouveau.conf`
 * 다음을 추가시킨다.
   * `blacklist nouveau`
@@ -96,7 +96,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `options nouveau modeset=0`
   * `alias nouveau off`
   * `alias lbm-nouveau off`
-* 파일 저장.
+* 파일 저장하고 나옴.
 
 * 커널 Nouveau를 해제함:
   * `echo options nouveau modeset=0 | sudo tee -a /etc/modprobe.d/nouveau-kms.conf`
@@ -151,11 +151,11 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * [비필수] `python/classify.py` 파일의 안에 `--print_results` 옵션을 추가해줌
   * 이때, `https://github.com/jetpacapp/caffe/blob/master/python/classify.py` (version from 2014-07-18) 를  `https://github.com/BVLC/caffe/blob/master/python/classify.py`와 비교하며 참고함
 * 새끼고양이 이미지에 대해 ImageNet 모델을 돌려 설치가 잘 되었는지를 검사함:
-  * `cd ~/caffe` (or whatever you called your Caffe directory)
+  * `cd ~/caffe`
   * `python python/classify.py --print_results examples/images/cat.jpg foo`
   * 정상 결과: `[('tabby', '0.27933'), ('tiger cat', '0.21915'), ('Egyptian cat', '0.16064'), ('lynx', '0.12844'), ('kit fox', '0.05155')]`
 * MNIST 필기체 숫자 데이터세트에 대한 훈련 스크립트를 실행해 정상 설치를 검사함:
-  * `cd ~/caffe` (or whatever you called your Caffe directory)
+  * `cd ~/caffe`
   * `./data/mnist/get_mnist.sh`
   * `./examples/mnist/create_mnist.sh`
   * `./examples/mnist/train_lenet.sh`
