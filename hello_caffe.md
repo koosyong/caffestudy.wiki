@@ -155,7 +155,9 @@ blob은 number N x channel K x height H x width W 로 구성된 4차원 배열�
 앞의 예제에서는 `blob`은 생성된 blob의 주소값을 가지므로, `blob`이 잘 생성되었다면 null이 아닌 값을 가지므로 `if(blob)`으로 생성여부를 검사할 수 있습니다. 
 
 생성된 blob의 각 차원 영역의 크기는 `num()`,`channels()`, `height()`, `width()`으로 얻을 수 있으며, 볼륨(N x K x H x W)은 `count()`으로 받습니다.
-
+```
+   Size of blob: N=20 K=30 H=40 W=50 C=1200000
+```
 * filler를 이용한 blob 데이터 초기화
 ```
     FillerParameter filler_param;
@@ -179,5 +181,8 @@ filler 역시 다음 예제에서 더 자세히 설명할텐데요, 여기서는
 ```
 
 blob은 cpu 또는 gpu 상에서 여러가지 연산을 할 수 있는 기능을 제공합니다. 위의 예제는 blob의 데이터를 불러와서 (`blob->cpu_data();`) 각 요소의 절대값을 모두 합한 `expected_asum` 값과, blob에서 제공하는 절대값의 합을 구하는 기능 (`blob->asum_data()`)을 이용한 결과가 같다는 것을 보입니다. 
-
+```
+   expected asum of blob: 1.80006e+06
+   asum of blob on cpu: 1.80006e+06
+```
 위의 예제에서, `blob->cpu_data();`에서 왜 cpu를 명시하는지, 그럼 gpu 위에서는 어떻게 계산을 하는지, cpu와 gpu의 계산 속도 차이는 얼마나 되는지 등이 궁금하시죠? 그건 다음 예제에서 blob의 다른 기능들과 함께 설명하도록 하겠습니다. 
