@@ -50,7 +50,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
   * `./data/mnist/get_mnist.sh`
   * `./examples/mnist/create_mnist.sh`
   * `./examples/mnist/train_lenet.sh`
-  * 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
+* 추가정보는 http://caffe.berkeleyvision.org/gathered/examples/mnist.html 를 보십시요...
 
 ## 3. 한글 설치 가이드 (GPU 버젼)
 
