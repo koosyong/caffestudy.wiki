@@ -34,7 +34,7 @@
 
 # [튜토리얼](caffeTutorial)
 
-# [caffe 기능 분석]
+# caffe 기능 분석
 * [caffe test files](caffeTest)
 
 # caffe를 활용해 봅시다.
