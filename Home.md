@@ -34,8 +34,8 @@
 
 # [튜토리얼](caffeTutorial)
 
-# [caffe 기능 분석하기](caffeTest)
-
+# [caffe 기능 분석]
+* [caffe test files](caffeTest)
 
 # caffe를 활용해 봅시다.
 * Object detection
