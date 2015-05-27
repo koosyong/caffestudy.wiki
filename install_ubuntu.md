@@ -59,6 +59,8 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 ## Caffe 설치 성공한 환경
    * AWS(Amazon Web Service) EC2 GPU 지원 인스턴스 (g2.xlarge)
    * Ubuntu 14.04
+
+> 리눅스에 익숙하지 않다면, 모든 명령의 앞에서 sudo를 넣기를 권장합니다.
    
 * 우분투를 설치한다. (Kubuntu 권유)
 http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-desktop-amd64.iso
