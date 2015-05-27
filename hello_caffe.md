@@ -117,7 +117,7 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
 > QtCreator Tip: Compile & Build는 Ctrl+B, 생성된 프로그램 실행은 Ctrl+R 입니다. 
 
 ### 2. main.cpp 파일
-그럼 이제 hellocaffe 예제에 사용된 [main.cpp](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
+그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
 * 헤더파일 및 선언부
 ```
    #include <stdio.h>
@@ -132,7 +132,7 @@ eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 
    using namespace std;
    typedef double Dtype;
 ```
-앞에서 CMakeLists.txt 파일에 헤더파일 경로를 추가했기 때문에, caffe관련 헤더파일은 'caffe/' 로 시작하면 됩니다. 그 외 caffe, std 라이브러리를 위한 namespace를 지정하고, 데이터 타입 (Dtype) 으로는 double 을 사용합니다. caffe 라이브러리는 템플릿으로 구성되어 있어서 이와 같이 임의의 데이터 형태를 선언하고 사용할 수 있습니다.
+앞에서 `CMakeLists.txt` 파일에 헤더파일 경로를 추가했기 때문에, caffe관련 헤더파일은 `caffe/` 로 시작하면 됩니다. 그 외 `caffe`, `std` 라이브러리를 위한 `namespace`를 지정하고, 데이터 타입 (`Dtype`) 으로는 `double` 을 사용합니다. caffe 라이브러리는 템플릿으로 구성되어 있어서 이와 같이 임의의 데이터 형태를 선언하고 사용할 수 있습니다.
 * blob 생성
 ```
     Blob<Dtype>* const blob = new Blob<Dtype>(20, 30, 40, 50);
