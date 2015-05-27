@@ -40,7 +40,8 @@
 [caffe 오픈소스](https://github.com/BVLC/caffe) 분석을 위해 [test 파일들](https://github.com/BVLC/caffe/tree/master/src/caffe/test)을 분석하고 독립된 예제로 만들어 설명하는 작업입니다. caffe를 좀 더 깊게 알길 원하시는 지원자 분들 모집합니다.
 * [caffe test 파일 목록 및 분류](caffeTest)
 
-# caffe를 활용해 봅시다.
+# caffe 응용 사례
+다양한 응용 사례를 모집합니다. 
 * Object detection
 * Featue extraction
 * Image categorization
