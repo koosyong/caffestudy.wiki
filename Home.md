@@ -4,16 +4,16 @@
 ***
 
 # 소개
-* [caffe란?](intro_caffe) (@koosyong)
+* [caffe란?](intro_caffe) (_koosyong_)
 * GPU 프로그래밍?
 
 # 실습자료
 실습 예제를 통해 caffe를 이용한 deep learning을 처음 배우고자 하는 분들을 위한 자료 입니다. 
 * [설치방법](install)
-   * [우분투 14.04](install_ubuntu) (_[neuralix](@neuralix)_)
-   * [윈도우즈](install_window) (_[HotaekHan](@HotaekHan)_)
-   * [맥OSX 10.10](install_osx) (_[garion9013](@garion9013)_)
-* [Hello caffe](hello_caffe) (_[koosyong](@koosyong)_)
+   * [우분투 14.04](install_ubuntu) (_neuralix_)
+   * [윈도우즈](install_window) (_HotaekHan_)
+   * [맥OSX 10.10](install_osx) (_garion9013_)
+* [Hello caffe](hello_caffe) (_koosyong_)
    * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/hello_caffe#준비)
    * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#실행)
    * [소스파일을 살펴봅시다](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
