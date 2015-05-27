@@ -7,7 +7,7 @@
 * [caffe란?](intro_caffe) (_[koosyong](@koosyong)_)
 * GPU 프로그래밍?
 
-# 공부자료
+# 실습자료
 * [설치방법](install)
    * [우분투 14.04](install_ubuntu) (_[neuralix](@neuralix)_)
    * [윈도우즈](install_window) (_[HotaekHan](@HotaekHan)_)
