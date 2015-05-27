@@ -4,7 +4,7 @@
 ***
 
 # 소개
-* [caffe란?](intro_caffe) (_[koosyong](@koosyong)_)
+* [caffe란?](intro_caffe) (@koosyong)
 * GPU 프로그래밍?
 
 # 실습자료
