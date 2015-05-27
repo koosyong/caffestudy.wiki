@@ -8,6 +8,15 @@ wiki page 작성이 처음이라, 편집이 조금 부족할 수 있음을 양�
 
 1. 요구사항
 
+Windows 64-bit
+
+MS Visual Studio 2012
+
+CUDA toolkit 6.5
+
+Other dependencies
+
+
 요구사항이 개인적인 생각으론 조금 까다롭습니다.
 저는 Win 7 64bit에서 진행하였고 VS2012는 일단 평가판을 받아서 사용하였습니다.
 CUDA toolkit 또한 최근 버전이 아닌 6.5를 설치하셔야 되며(for 64bit), 
@@ -18,6 +27,7 @@ CUDA toolkit 또한 최근 버전이 아닌 6.5를 설치하셔야 되며(for 64
 다운받으셔서 설치를 하고 다시 VS 2012를 실행하여 호환성 문제가 발생하지 않음을 확인합니다.
 
 2. 빌드
+
 
   1) WinCaffe의 디렉토리중 build/MSVC 폴더 아래에 MainBuilder.sln(solution)파일을 실행
 
@@ -31,8 +41,12 @@ CUDA toolkit 또한 최근 버전이 아닌 6.5를 설치하셔야 되며(for 64
 
 
 3. HelloCaffe 실행
+
+
   1) 우선 저희 study 프로젝트를 다운 후 examples/ex1_hellocaffe/main.cpp를 WinCaffe/tools 폴더로 복사
+
   2) VS2012에서 MainCaller.cpp를 찾은 후 열어보시면 이미 주석으로 tools 폴더 아래에 다양한 .cpp파일들을 include한 것을 확인할 수 있음. 이와 동일하게 방금 복사한 main.cpp의 경로를 include시킴
+
   3) asum_data()라는 함수가 없다는 에러가 발생. 이를 주석처리하고 실행시키면 정상적으로 실행되는 것을 확인할 수 있습니다.
 
 끝!
