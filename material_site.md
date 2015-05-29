@@ -7,7 +7,7 @@
 머신러닝 및 로보틱스 관련 이론을 쉽게 풀어서 설명하기로 유명한 테리님의 딥러닝 소개 블로그 포스트 입니다. 딥러닝의 역사, 원리, 예제, 전망 등을 한눈에 쉽게 알 수 있습니다. 
 
    * [블로그 링크](http://t-robotics.blogspot.kr/2015/05/deep-learning.html)
-   * 저자: Terry Tae-Woong Um [페이스북](https://www.facebook.com/terryum), [GitHub](https://github.com/x2factor)
+   * 저자: Terry Tae-Woong Um [페이스북](https://www.facebook.com/terryum)
 
 ### Neural Networks, Manifolds, and Topology
 딥러닝이 어떻게 작동하는지 그 원리를 눈으로 보고 확인할 수 있도록, 낮은 차원의 예제를 통해 시각적으로 알아봅니다. 
