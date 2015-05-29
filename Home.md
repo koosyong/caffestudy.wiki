@@ -60,7 +60,7 @@
 ### 딥러닝 배경지식 및 참고자료
 * [관련 사이트](material_site)
 * [논문 자료](material_paper)
-* [비디오 강의](material_vide클o)료
+* [비디오 강의](material_video)
 
 ### 프로젝트
 * 아이디어 모집 중!
