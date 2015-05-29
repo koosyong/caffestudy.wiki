@@ -3,11 +3,11 @@
 [기여자를 찾습니다.](Call_for_contributor)
 ***
 
-# 소개
+### 소개
 * [caffe란?](intro_caffe) (_koosyong_)
 * GPU 프로그래밍?
 
-# 실습자료
+### 실습자료
 실습 예제를 통해 caffe를 이용한 deep learning을 처음 배우고자 하는 분들을 위한 자료 입니다. 
 * [설치방법](install)
    * [우분투 14.04](install_ubuntu) (_neuralix_)
@@ -39,14 +39,14 @@
    * 예제 6. ...
 * ...
 
-# 튜토리얼
+### 튜토리얼
 [caffe 튜토리얼](http://caffe.berkeleyvision.org/tutorial/)을 한글화 한 자료로, caffe를 실전에 사용하고자 하는 분들을 위한 자료입니다.
 
-# caffe 기능 분석
+### caffe 기능 분석
 [caffe 오픈소스](https://github.com/BVLC/caffe) 분석을 위해 [test 파일들](https://github.com/BVLC/caffe/tree/master/src/caffe/test)을 분석하고 독립된 예제로 만들어 설명하는 작업입니다. caffe를 좀 더 깊게 알길 원하시는 지원자 분들 모집합니다.
 * [caffe test 파일 목록 및 분류](caffeTest)
 
-# caffe 응용 사례
+### caffe 응용 사례
 다양한 응용 사례를 모집합니다. 소스 코드 및 간단한 설명과 사용법을 같이 올려주시면 감사하겠습니다.
 * Object detection
 * Featue extraction
@@ -57,10 +57,10 @@
 
 ***
 
-# 딥러닝 배경지식 및 참고자료
+### 딥러닝 배경지식 및 참고자료
 * [관련 사이트](material_site)
 * [논문 자료](material_paper)
 * [비디오 강의](material_vide클o)료
 
-# 프로젝트
+### 프로젝트
 * 아이디어 모집 중!
