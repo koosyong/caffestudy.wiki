@@ -18,7 +18,7 @@
 ### ConvNetJS
 딥러닝 많은 예제를 웹상에서 시각화를 통해 확인해 볼 수 있는 사이트 입니다. 
    * [블로그 링크](http://cs.stanford.edu/people/karpathy/convnetjs/)
-   * 저자: Andrej Karpathy (http://cs.stanford.edu/people/karpathy/)
+   * 저자: [Andrej Karpathy](http://cs.stanford.edu/people/karpathy/)
 
 ### deepcumen
 딥러닝 및 기계학습 관련 기초 이론을 공부하기에 좋은 한글 사이트 입니다.
