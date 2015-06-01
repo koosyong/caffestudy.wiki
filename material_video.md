@@ -1,0 +1,15 @@
+> 딥러닝와 관련된 또는 공부하기에 좋은 비디오 강의 자료가 있으면 공유해 주세요.
+
+***
+
+### A tutorial on Deep Learning
+
+딥러닝 대가 중 한 명인 Geoffrey E. Hinton 교수의 2009년 투토리얼 강의 영상 입니다. 
+
+   * [비디오 링크](http://videolectures.net/jul09_hinton_deeplearn/)
+   * 강사: [Geoffrey E. Hinton](http://www.cs.toronto.edu/~hinton/)
+
+### Deep learning, KDD 
+Ruslan Salakhutdinov 교수가 20th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), New York 2014 에서 발표한 딥러닝 튜토리얼 강의입니다. 
+   * [비디오 링크](http://videolectures.net/kdd2014_salakhutdinov_deep_learning/)
+   * 저자: [Ruslan Salakhutdinov](http://www.cs.toronto.edu/~rsalakhu/index.html)
