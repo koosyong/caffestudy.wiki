@@ -9,7 +9,7 @@
    * [비디오 링크](http://videolectures.net/jul09_hinton_deeplearn/)
    * 강사: [Geoffrey E. Hinton](http://www.cs.toronto.edu/~hinton/)
 
-### Deep learning, KDD 
+### Deep learning, KDD 2014
 Ruslan Salakhutdinov 교수가 20th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), New York 2014 에서 발표한 딥러닝 튜토리얼 강의입니다. 
    * [비디오 링크](http://videolectures.net/kdd2014_salakhutdinov_deep_learning/)
    * 저자: [Ruslan Salakhutdinov](http://www.cs.toronto.edu/~rsalakhu/index.html)
