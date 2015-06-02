@@ -13,3 +13,8 @@
 Ruslan Salakhutdinov 교수가 20th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), New York 2014 에서 발표한 딥러닝 튜토리얼 강의입니다. 
    * [비디오 링크](http://videolectures.net/kdd2014_salakhutdinov_deep_learning/)
    * 저자: [Ruslan Salakhutdinov](http://www.cs.toronto.edu/~rsalakhu/index.html)
+
+### Deep learning at Oxford, 2015
+Nando de Freitas 교수가 2015 봄에 옥스포드에서 강의한 16강 짜리 동영상 입니다. 
+   * [비디오 링크](https://www.youtube.com/playlist?list=PLE6Wd9FR--EfW8dtjAuPoTuPcqmOV53Fu)
+   * 저자: [Nando de Freitas](http://www.cs.ox.ac.uk/people/nando.defreitas)
