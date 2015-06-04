@@ -74,7 +74,7 @@ http://cdimage.ubuntu.com/kubuntu/releases/trusty/release/kubuntu-14.04.1-deskto
 * 압축해제
   * `chmod +x cuda_6.5.14_linux_64.run`
   * `mkdir nvidia_installers`
-  * `./cuda_6.5.14_linux_64.run -extract=`pwd`/nvidia_installers`
+  * `./cuda_6.5.14_linux_64.run -extract='pwd'/nvidia_installers`
 * Nvidia driver installer 실행:
   * `cd nvidia_installers`
   * `./NVIDIA-Linux-x86_64-340.29.run`
