@@ -24,3 +24,8 @@
 딥러닝 및 기계학습 관련 기초 이론을 공부하기에 좋은 한글 사이트 입니다.
    * [블로그 링크](http://deepcumen.com/)
    * 저자: [Justin Dongmin Kwak, J, Sewon, WonJae](http://deepcumen.com/44-2/)
+
+### Stanford deep learning tutorial
+머신러닝 기초부터 딥러닝까지. 셈플 코드와 더불어 기초 이론이 잘 설명되어 있습니다.
+   * [블로그 링크](http://ufldl.stanford.edu/tutorial/)
+   * 저자: Andrew Ng, Jiquan Ngiam, Chuan Yu Foo, Yifan Mai, Caroline Suen, Adam Coates, Andrew Maas, Awni Hannun, Brody Huval, Tao Wang, Sameep Tandon 등등
