@@ -115,8 +115,6 @@ BLAS := atlas
 
 - Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.
 ```
-export CMAKE_INCLUDE_PATH=~/anaconda:$CMAKE_INCLUDE_PATH
-export CMAKE_FRAMEWORK_PATH=~/anaconda:$CMAKE_FRAMEWORK_PATH
 export CMAKE_PREFIX_PATH=~/anaconda:$CMAKE_PREFIX_PATH
 ```
 
