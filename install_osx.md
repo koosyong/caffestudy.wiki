@@ -23,15 +23,15 @@
 ### 2) Anaconda 파이썬 설치
 [Anaconda Python.](https://store.continuum.io/cshop/anaconda) 파이썬의 한 종류인데, 여기서 설치되는 hdf5가 Caffe에서 사용된다고 합니다.
 
-1.  사이트 들어가셔서 패키지 다운받고, 홈 폴더에 설치합니다.
-2. .bash_profile에 PATH 추가합니다. 패키지 설치할 때, 자동으로 추가해주기도 합니다.
+-  사이트 들어가셔서 패키지 다운받고, 홈 폴더에 설치합니다.
+- .bash_profile에 PATH 추가합니다. 패키지 설치할 때, 자동으로 추가해주기도 합니다.
 ```
   export PATH=~/anaconda/bin:$PATH
 ```
 
 ### 3) CUDA 7 설치
-1. [Nvidia CUDA 7](https://developer.nvidia.com/cuda-downloads)에서 패키지 다운받고, 설치합니다.
-2. .bash_profile에 PATH 및 Library PATH 추가
+- [Nvidia CUDA 7](https://developer.nvidia.com/cuda-downloads)에서 패키지 다운받고, 설치합니다.
+- .bash_profile에 PATH 및 Library PATH 추가
 ```
   export DYLD_LIBRARY_PATH=/usr/local/cuda/lib
   export PATH=/usr/local/cuda/bin:$PATH
