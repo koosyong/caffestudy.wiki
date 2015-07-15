@@ -113,7 +113,7 @@ PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
 BLAS := atlas
 ```
 
-- Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.
+- Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.(HDF5 라이브러리를 인식하기위함.)
 ```
 export CMAKE_PREFIX_PATH=~/anaconda:$CMAKE_PREFIX_PATH
 ```
