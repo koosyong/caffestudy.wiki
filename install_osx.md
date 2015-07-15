@@ -124,6 +124,7 @@ export CMAKE_FRAMEWORK_PATH=~/anaconda
 mkdir build
 cd build
 cmake ..
+make
 ```
 
 - compile된 Caffe가 정상적으로 동작하는지 확인하기 위해 test를 수행합니다.
