@@ -145,12 +145,18 @@ make
 ```
   make pycaffe
 ```
-이후에 PYTHONPATH 환경 변수에는 (설치PATH)/python를 추가해주어야 하고,
+이후에 PYTHONPATH를 지정해주어야 합니다.
+```
+vi ~/.bash_profile
+PYTHONPATH = CAFFE ROOT 디렉토리/python
+source ~/.bash_profile
+```
+파이선에서 잘 돌아가는지 확인하기 위해, python을 실행한 뒤에
 ```
   import caffe
 ```
 를 수행해봐서 정상적으로 라이브러리가 import되는지 확인해보시면 됩니다.
-(저 같은 경우에는 /usr/local/Cellar에 protobuf 등의 파이썬 라이브러리가 설치되는 바람에 PYTHONPATH에 해당하는 라이브러리를 더 추가해야했습니다.)
+(저 같은 경우에는 homebrew를 이용해서 설치하다보니 /usr/local/Cellar에 protobuf 등의 파이썬 라이브러리가 설치되는 바람에 PYTHONPATH에 protobuf의 라이브러리 위치를 더 추가해야했습니다.)
 
 # Footnotes
 1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
