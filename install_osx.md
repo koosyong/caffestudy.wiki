@@ -115,8 +115,9 @@ BLAS := atlas
 
 - Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.
 ```
-export CMAKE_INCLUDE_PATH=~/anaconda
-export CMAKE_FRAMEWORK_PATH=~/anaconda
+export CMAKE_INCLUDE_PATH=~/anaconda:$CMAKE_INCLUDE_PATH
+export CMAKE_FRAMEWORK_PATH=~/anaconda:$CMAKE_FRAMEWORK_PATH
+export CMAKE_PREFIX_PATH=~/anaconda:$CMAKE_PREFIX_PATH
 ```
 
 - caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
