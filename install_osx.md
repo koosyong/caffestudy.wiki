@@ -112,11 +112,18 @@ PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
 # BLAS는 Default 설정을 그대로 둠.(vecLib의 사용 여부는 확인되지 않음.)
 BLAS := atlas
 ```
-5. 최종적으로 컴파일이 되면 이전의 라이브러리들이 성공적으로 설치된 것입니다.
+
+5. Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.
 ```
-  make clean
-  make all -j8
-  make test
+export CMAKE_INCLUDE_PATH=~/anaconda
+export CMAKE_FRAMEWORK_PATH=~/anaconda
+```
+
+6. caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
+```
+mkdir build
+cd build
+cmake ..
 ```
 
 6. compile된 Caffe가 정상적으로 동작하는지 확인하기 위해 test를 수행합니다.
