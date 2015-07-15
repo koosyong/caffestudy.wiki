@@ -43,11 +43,11 @@
 안되는 이유를 잠깐 구글링 해봤는데, OSX에서 CUDA 7과 cuDNN 6.5가 호환이 되지 않는다고 합니다. [참고](https://groups.google.com/forum/#!topic/caffe-users/7vYcs7VYUX8)
 
 ### 5) Homebrew를 통한 나머지 Dependent 라이브러리 설치
-1. 편집기로 opencv의 formula 설정을 엽니다.
+- 편집기로 opencv의 formula 설정을 엽니다.
 ```
   brew edit opencv
 ```
-2. 편집기로 opencv.rb가 열립니다. brew에서 패키지 관리할 때, 각 패키지별로 내부적으로 사용되는 명령어들 같습니다.
+- 편집기로 opencv.rb가 열립니다. brew에서 패키지 관리할 때, 각 패키지별로 내부적으로 사용되는 명령어들 같습니다.
 다음 라인을 찾아서
 ```
   args << "-DPYTHON#{py_ver}_LIBRARY=#{py_lib}/libpython2.7.#{dylib}"
@@ -58,17 +58,17 @@
   args << "-DPYTHON_LIBRARY=#{py_prefix}/lib/libpython2.7.dylib"
   args << "-DPYTHON_INCLUDE_DIR=#{py_prefix}/include/python2.7"
 ```
-3. Boost 1.55를 다운받도록 brew의 Formula를 수정합니다.
+- Boost 1.55를 다운받도록 brew의 Formula를 수정합니다.
 ```
   cd /usr/local
   git checkout a252214 /usr/local/Library/Formula/boost.rb
 ```
-4. 일단, boost를 제외한 라이브러리를 설치합니다.
+- 일단, boost를 제외한 라이브러리를 설치합니다.
 ```
   brew install --fresh -vd snappy leveldb gflags glog szip lmdb homebrew/science/opencv```
   brew install --build-from-source --with-python --fresh -vd protobuf
 ```
-5. Boost 1.55를 잘(?) 설치해야합니다.
+- Boost 1.55를 잘(?) 설치해야합니다.
 이 과정에서 삽질을 많이 하였는데, 아래 명령어를 실행한 뒤에 1.55가 설치되는지 확인해보시구요.
 다음 두 가지 중 어떤 것을 시도해서 성공했는지, 차이가 뭔지 잘 기억이 나지 않습니다. 워낙 지우고 다시 깔고를 반복하다보니..
 
@@ -82,16 +82,16 @@
 ```
 
 ### 6) Caffe 설치
-1. Github에서 caffe를 다운 받습니다.
+- Github에서 caffe를 다운 받습니다.
 ```
   git clone https://github.com/BVLC/caffe.git
 ```
-2. 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
+- 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
 ```
   cd caffe
   cp Makefile.config.example Makefile.config
 ```
-3. 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다.
+- 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다.
 PYTHON_INCLUDE 이하를 comment-out하시고, Anaconda python을 위한 설정을 해줍니다.
 ```
 # Comment-out 해야하는 부분
@@ -107,26 +107,26 @@ PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
 		$(ANACONDA_HOME)/lib/python2.7/site-packages/numpy/core/include \
 ```
 
-4. BLAS 설정을 확인합니다.
+- BLAS 설정을 확인합니다.
 ```
 # BLAS는 Default 설정을 그대로 둠.(vecLib의 사용 여부는 확인되지 않음.)
 BLAS := atlas
 ```
 
-5. Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.
+- Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.
 ```
 export CMAKE_INCLUDE_PATH=~/anaconda
 export CMAKE_FRAMEWORK_PATH=~/anaconda
 ```
 
-6. caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
+- caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
 ```
 mkdir build
 cd build
 cmake ..
 ```
 
-6. compile된 Caffe가 정상적으로 동작하는지 확인하기 위해 test를 수행합니다.
+- compile된 Caffe가 정상적으로 동작하는지 확인하기 위해 test를 수행합니다.
 ```
   make runtest
 ```
@@ -141,7 +141,7 @@ cmake ..
 ```
 여기까지 되었으면 일단 성공적입니다.
 
-6. Python에서 caffe를 이용하시려는 분들은 아래와 같이 빌드 명령어를 실행합니다.
+- Python에서 caffe를 이용하시려는 분들은 아래와 같이 빌드 명령어를 실행합니다.
 ```
   make pycaffe
 ```
