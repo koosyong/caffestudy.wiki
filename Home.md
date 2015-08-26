@@ -10,7 +10,8 @@
 ### 실습자료
 실습 예제를 통해 caffe를 이용한 deep learning을 처음 배우고자 하는 분들을 위한 자료 입니다. 
 * [설치방법](install)
-   * [우분투 14.04](install_ubuntu) (_neuralix_)
+   * [우분투 14.04](install_ubuntu_14.04) (_neuralix_)
+   * [우분투 12.04](install_ubuntu_12.04) (_garion9013_)
    * [윈도우즈](install_window) (_HotaekHan_)
    * [맥OSX 10.10](install_osx) (_garion9013_)
 * [Hello caffe](hello_caffe) (_koosyong_)
