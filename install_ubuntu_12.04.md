@@ -12,7 +12,7 @@
    * Nvidia GeForce GTX 650
 
 # 본 문서가 설명하는 Caffe 설정 및 주의사항
-   * GPU 사용가능(cuDNN은 제외<sup>1</sup>)
+   * GPU 사용가능
    * cuDNN(R2) 설치함
    * BLAS 라이브러리로 atlas 사용
    * Boost 1.55 사용
