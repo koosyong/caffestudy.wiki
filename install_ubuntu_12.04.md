@@ -70,7 +70,11 @@ sudo apt-get install libopencv-dev
 ### 3) Anaconda python 설치
 HDF5 등 python 의존성 라이브러리가 [Anaconda python](https://store.continuum.io/cshop/anaconda/)을 통해 설치됩니다.
 그냥 python을 가지고 진행해도 되지만, 후에 혹시 문제가 생길까봐 Anaconda python을 설치했습니다.
-구체적인 과정은 간단하므로 생략합니다. 사이트 들어가서 sh 파일 다운받고 실행하면 됩니다.
+구체적인 과정은 간단하므로 생략하고, CMAKE의 Path 설정을 해줘야합니다. ~/.bashrc파일을 열어서 다음과 같은 내용을 추가합니다.
+```
+export PATH=/home/Username/anaconda/bin:$PATH (자동으로 추가되기도 합니다.)
+export CMAKE_PREFIX_PATH=/home/Username/anaconda:$CMAKE_PREFIX_PATH
+```
 
 ### 4) Python 의존성 라이브러리 설치
 numpy, pandas 등 python에서 필요한 라이브러리를 설치합니다.
