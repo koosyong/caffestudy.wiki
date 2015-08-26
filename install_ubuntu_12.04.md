@@ -94,11 +94,6 @@ for req in $(cat requirements.txt); do pip install $req; done
 ```
   git clone https://github.com/BVLC/caffe.git
 ```
-- 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
-```
-  cd caffe
-  cp Makefile.config.example Makefile.config
-```
 
 - caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
 ```
