@@ -67,20 +67,25 @@ sudo add-apt-repository ppa:yjwong/opencv2
 sudo apt-get install libopencv-dev
 ```
 
-### 3) Python 의존성 라이브러리 설치
-HDF5 및 numpy, pandas 등 python에서 필요한 라이브러리를 설치합니다.
+### 3) Anaconda python 설치
+HDF5 등 python 의존성 라이브러리가 [Anaconda python](https://store.continuum.io/cshop/anaconda/)을 통해 설치됩니다.
+그냥 python을 가지고 진행해도 되지만, 후에 혹시 문제가 생길까봐 Anaconda python을 설치했습니다.
+구체적인 과정은 간단하므로 생략합니다. 사이트 들어가서 sh 파일 다운받고 실행하면 됩니다.
+
+### 4) Python 의존성 라이브러리 설치
+numpy, pandas 등 python에서 필요한 라이브러리를 설치합니다.
 ```
 cd python
 for req in $(cat requirements.txt); do pip install $req; done
 ```
 
-### 4) CUDA 설치
+### 5) CUDA 설치
 생략 (설치 디렉토리 /usr/local/cuda)
 
-### 5) cuDNN 설치
+### 6) cuDNN 설치
 생략 (설치 디렉토리 /usr/local/cuda/lib64 및 include에 직접 복사함.)
 
-### 6) Caffe 설치
+### 7) Caffe 설치
 - Github에서 caffe를 다운 받습니다.
 ```
   git clone https://github.com/BVLC/caffe.git
