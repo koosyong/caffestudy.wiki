@@ -98,7 +98,7 @@ make
 ```
 
 저는 아래와 같은 결과가 나왔습니다.
-여기까지 되었으면 일단 성공적입니다.
+여기까지 되었으면 성공입니다.
 ```
 [----------] Global test environment tear-down
 [==========] 1160 tests from 198 test cases ran. (242354 ms total)
