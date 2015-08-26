@@ -67,10 +67,16 @@ sudo add-apt-repository ppa:yjwong/opencv2
 sudo apt-get install libopencv-dev
 ```
 
-### 3) CUDA 설치
+### 3) Python 의존성 라이브러리 설치
+```
+cd python
+for req in $(cat requirements.txt); do pip install $req; done
+```
+
+### 4) CUDA 설치
 생략 (설치 디렉토리 /usr/local/cuda)
 
-### 4) cuDNN 설치
+### 5) cuDNN 설치
 생략 (설치 디렉토리 /usr/local/cuda/lib64 및 include에 직접 복사함.)
 
 ### 6) Caffe 설치
