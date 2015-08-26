@@ -13,7 +13,7 @@
 
 # 본 문서가 설명하는 Caffe 설정 및 주의사항
    * GPU 사용가능
-   * cuDNN(R2) 설치함
+   * CUDA 7.0, cuDNN(R2) 설치함
    * BLAS 라이브러리로 atlas 사용
    * Boost 1.55 사용
    * OpenCV 2.4 이상 사용
