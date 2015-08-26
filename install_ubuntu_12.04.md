@@ -1,4 +1,8 @@
-Neuralix님이 올려주신 [14.04 설치가이드](install_ubuntu)
+개인적인 필요가 있어서 Neuralix님이 올려주신 [Ubuntu 14.04 설치법](install_ubuntu) 및
+[caffe 사이트의 설치법](http://caffe.berkeleyvision.org/installation.html) 참조하여, cmake 빌드에 성공하였습니다.
+이미 성공한 뒤에 막 올리는 설치법이기 때문에 CUDA에 대한 설치법은 적지 않겠으며, 기억에 의존해서 적는 방법들이기 때문에 성공을 장담하지는 못합니다.
+매우 친절하지 못한 설치법입니다만, 제 환경에서 어떤 방식으로 설치하였는지 요약해놓을 겸, 필요하신 분이 있을 것 같아서 올려둡니다.
+더 구체적인 부분은 추후에 업데이트하거나, 시도하시는 다른 분들이 자유롭게 업데이트 해주시리라 믿고 진행하겠습니다. 
 
 ***
 
@@ -9,22 +13,64 @@ Neuralix님이 올려주신 [14.04 설치가이드](install_ubuntu)
 
 # 본 문서가 설명하는 Caffe 설정 및 주의사항
    * GPU 사용가능(cuDNN은 제외<sup>1</sup>)
-   * BLAS 라이브러리로 vecLib 사용(다만, 안정성에 문제가 있다고 알려져 있음.<sup>2</sup>)
+   * cuDNN(R2) 설치함
+   * BLAS 라이브러리로 atlas 사용
    * Boost 1.55 사용
+   * OpenCV 2.4 이상 사용
+   * Cmake 3.3 사용
 
 # 설치 과정
-### 1) Homebrew 설치
-[Homebrew.](http://brew.sh) OSX의 패키지 관리 툴입니다. Mac 유저면 대부분 아실것 같아서 구체적인 설치법은 생략합니다.
-
-### 2) Anaconda 파이썬 설치
-[Anaconda Python.](https://store.continuum.io/cshop/anaconda) 파이썬의 한 종류인데, 여기서 설치되는 hdf5가 Caffe에서 사용된다고 합니다.
-
--  사이트 들어가셔서 패키지 다운받고, 홈 폴더에 설치합니다.
-- .bash_profile에 PATH 추가합니다. 패키지 설치할 때, 자동으로 추가해주기도 합니다.
+### 1) 의존성 패키지 설치
+[caffe 사이트](http://caffe.berkeleyvision.org/installation.html)와 일치하는 의존성 패키지 목록들 입니다.
 ```
-  export PATH=~/anaconda/bin:$PATH
+sudo apt-get install build-essential
+sudo apt-get install libprotobuf-dev libleveldb-dev libsnappy-dev libhdf5-serial-dev protobuf-compiler
+sudo apt-get install libatlas-base-dev
 ```
 
+### 2) 12.04에서 apt-get으로 지원하지 않는 의존성 패키지 설치
+14.04에는 포함되어 있으나 12.04에는 포함되지 않은 의존성 패키지들을 다운받아 설치합니다.
+caffe 사이트의 설치법과 동일합니다.
+```
+# glog
+wget https://google-glog.googlecode.com/files/glog-0.3.3.tar.gz
+tar zxvf glog-0.3.3.tar.gz
+cd glog-0.3.3
+./configure
+make && make install
+# gflags
+wget https://github.com/schuhschuh/gflags/archive/master.zip
+unzip master.zip
+cd gflags-master
+mkdir build && cd build
+export CXXFLAGS="-fPIC" && cmake .. && make VERBOSE=1
+make && make install
+# lmdb
+git clone https://github.com/LMDB/lmdb
+cd lmdb/libraries/liblmdb
+make && make install
+```
+
+### 2) Caffe 홈페이지와 일치하지 않는 의존성 패키지(OpenCV, boost) 설치
+- Boost 1.55
+caffe 홈페이지에서 boost 1.55 이상을 권장하고 있습니다만, 적혀있는 설치법대로 하면 하위 버전이 설치되는 것 같아서
+패키지 이름을 바꿔서 시도했습니다.
+```
+sudo apt-get install libboost1.55-all-dev
+```
+- OpenCV 2.4 이상
+Ubuntu 12.04에서는 OpenCV의 최신 버젼을 다운 받을 수 없고, 기존 버전은 버그가 나기 때문에 ppa에서 OpenCV 2.4버젼 다운로드
+설치시 2.4 버젼이 깔리는지 확인할 것.
+```
+sudo add-apt-repository ppa:yjwong/opencv2
+sudo apt-get install libopencv-dev
+```
+
+### 3) CUDA 설치
+생략 (설치 디렉토리 /usr/local/cuda)
+
+### 4) cuDNN 설치
+생략 (설치 디렉토리 /usr/local/cuda/lib64 및 include에 직접 복사함.)
 
 ### 6) Caffe 설치
 - Github에서 caffe를 다운 받습니다.
@@ -35,32 +81,6 @@ Neuralix님이 올려주신 [14.04 설치가이드](install_ubuntu)
 ```
   cd caffe
   cp Makefile.config.example Makefile.config
-```
-- 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다.
-PYTHON_INCLUDE 이하를 comment-out하시고, Anaconda python을 위한 설정을 해줍니다.
-```
-# Comment-out 해야하는 부분
-# PYTHON_INCLUDE := /usr/include/python2.7 \
-# 		/usr/lib/python2.7/dist-packages/numpy/core/include
-...
-# PYTHON_LIB := $(ANACONDA_HOME)/lib
-
-# Anaconda python을 설치하였을 시의 setting
-ANACONDA_HOME := $(HOME)/anaconda
-PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
-		$(ANACONDA_HOME)/include/python2.7 \
-		$(ANACONDA_HOME)/lib/python2.7/site-packages/numpy/core/include \
-```
-
-- BLAS 설정을 확인합니다.
-```
-# BLAS는 Default 설정을 그대로 둠.(vecLib의 사용 여부는 확인되지 않음.)
-BLAS := atlas
-```
-
-- Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.(HDF5 라이브러리를 인식하기위함.)
-```
-export CMAKE_PREFIX_PATH=~/anaconda:$CMAKE_PREFIX_PATH
 ```
 
 - caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
@@ -85,24 +105,3 @@ make
 
   YOU HAVE 2 DISABLED TESTS
 ```
-
-- Python에서 caffe를 이용하시려는 분들은 아래와 같이 빌드 명령어를 실행합니다.
-```
-  make pycaffe
-```
-이후에 PYTHONPATH를 지정해주어야 합니다.
-```
-vi ~/.bash_profile
-PYTHONPATH = CAFFE ROOT 디렉토리/python
-source ~/.bash_profile
-```
-파이선에서 잘 돌아가는지 확인하기 위해, python을 실행한 뒤에
-```
-  import caffe
-```
-를 수행해봐서 정상적으로 라이브러리가 import되는지 확인해보시면 됩니다.
-(저 같은 경우에는 homebrew를 이용해서 설치하다보니 /usr/local/Cellar에 protobuf 등의 파이썬 라이브러리가 설치되는 바람에 PYTHONPATH에 protobuf의 라이브러리 위치를 더 추가해야했습니다.)
-
-# Footnotes
-1. 문서에서는 cuDNN을 사용한 caffe가 가장 빠르다고 되어있으나, cuDNN 6.5은 현재 OSX에서 CUDA 7.0과 호환이 되지 않는다는 이야기가 있어서 제외했습니다. CUDA 7.0을 설치하고, cuDNN만 써봤는데 예제 코드가 돌아가지 않았습니다.
-2. Apple에서 기본적으로 제공하는 BLAS 라이브러리입니다. 하지만, caffe repository에서는 vecLib이 약간의 문제가 있다고 합니다. 때문에, 다른 BLAS 라이브러리(Intel MKL 등)를 설치하는 방법이 있는데, 이와 관련해서는 [hoondy님의 블로그](http://goo.gl/pvVjTh)를 참고하시면 될 것 같습니다.
