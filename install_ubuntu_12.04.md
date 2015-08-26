@@ -75,7 +75,7 @@ HDF5 등 python 의존성 라이브러리가 [Anaconda python](https://store.con
 ### 4) Python 의존성 라이브러리 설치
 numpy, pandas 등 python에서 필요한 라이브러리를 설치합니다.
 ```
-cd python
+cd $CAFFEROOT/python
 for req in $(cat requirements.txt); do pip install $req; done
 ```
 
