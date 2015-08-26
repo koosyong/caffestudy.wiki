@@ -28,6 +28,10 @@
 ```
   export PATH=~/anaconda/bin:$PATH
 ```
+- Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.(HDF5 라이브러리 등을 CMAKE에서 인식하기위함.)
+```
+export CMAKE_PREFIX_PATH=~/anaconda:$CMAKE_PREFIX_PATH
+```
 
 ### 3) CUDA 7 설치
 - [Nvidia CUDA 7](https://developer.nvidia.com/cuda-downloads)에서 패키지 다운받고, 설치합니다.
@@ -85,37 +89,6 @@
 - Github에서 caffe를 다운 받습니다.
 ```
   git clone https://github.com/BVLC/caffe.git
-```
-- 다운 받은 caffe 디렉토리에서 Makefile example을 복사해줍니다.
-```
-  cd caffe
-  cp Makefile.config.example Makefile.config
-```
-- 같은 디렉토리에서 Makefile.config 설정이 아래와 같이 되어있는지 확인합니다.
-PYTHON_INCLUDE 이하를 comment-out하시고, Anaconda python을 위한 설정을 해줍니다.
-```
-# Comment-out 해야하는 부분
-# PYTHON_INCLUDE := /usr/include/python2.7 \
-# 		/usr/lib/python2.7/dist-packages/numpy/core/include
-...
-# PYTHON_LIB := $(ANACONDA_HOME)/lib
-
-# Anaconda python을 설치하였을 시의 setting
-ANACONDA_HOME := $(HOME)/anaconda
-PYTHON_INCLUDE := $(ANACONDA_HOME)/include \
-		$(ANACONDA_HOME)/include/python2.7 \
-		$(ANACONDA_HOME)/lib/python2.7/site-packages/numpy/core/include \
-```
-
-- BLAS 설정을 확인합니다.
-```
-# BLAS는 Default 설정을 그대로 둠.(vecLib의 사용 여부는 확인되지 않음.)
-BLAS := atlas
-```
-
-- Cmake를 이용해 컴파일하기위해 annaconda python의 경로를 추가합니다.(HDF5 라이브러리를 인식하기위함.)
-```
-export CMAKE_PREFIX_PATH=~/anaconda:$CMAKE_PREFIX_PATH
 ```
 
 - caffe의 루트디렉토리에서 build 디렉토리를 생성하고 빌드합니다.
