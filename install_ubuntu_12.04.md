@@ -68,6 +68,7 @@ sudo apt-get install libopencv-dev
 ```
 
 ### 3) Python 의존성 라이브러리 설치
+HDF5 및 numpy, pandas 등 python에서 필요한 라이브러리를 설치합니다.
 ```
 cd python
 for req in $(cat requirements.txt); do pip install $req; done
