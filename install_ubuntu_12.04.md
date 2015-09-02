@@ -52,18 +52,19 @@ make && make install
 ```
 
 ### 2) Caffe 홈페이지와 일치하지 않는 의존성 패키지(OpenCV, boost) 설치
-- Boost 1.55
+- Boost 1.55<br>
 caffe 홈페이지에서 boost 1.55 이상을 권장하고 있습니다만, 적혀있는 설치법대로 하면 하위 버전이 설치되는 것 같아서
 패키지 이름을 바꿔서 시도했습니다.
 ```
 sudo apt-get install libboost1.55-all-dev
 ```
-- OpenCV 2.4 이상
+- OpenCV 2.4 이상<br>
 Ubuntu 12.04에서는 OpenCV의 최신 버젼을 다운 받을 수 없고, 기존 버전은 버그가 나기 때문에 ppa를 통해 OpenCV 2.4버젼을 설치합니다.
 ppa를 이용하면, "출처가 확인되지 않은" pre-built package들을 설치할 수 있습니다. 사용시 주의바랍니다.
 설치시 2.4 버젼이 깔리는지 확인합니다.
 ```
 sudo add-apt-repository ppa:yjwong/opencv2
+sudo apt-get update
 sudo apt-get install libopencv-dev
 ```
 
