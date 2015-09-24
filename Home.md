@@ -20,7 +20,7 @@
    * [소스파일을 살펴봅시다](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
 * [Blob](ex_blob) (_koosyong_)
    * [소스파일](https://github.com/koosyong/caffestudy/wiki/ex_blob#소스파일)
-   * [blob 초기화 및 데이터 할당](https://github.com/koosyong/caffestudy/wiki/ex_blob#blob-초기화-및-데이터-할당
+   * [blob 초기화 및 데이터 할당](https://github.com/koosyong/caffestudy/wiki/ex_blob#blob-초기화-및-데이터-할당)
    * [CPU/GPU blob 연산](https://github.com/koosyong/caffestudy/wiki/ex_blob#cpugpu-blob-연산)
    * [CPU/GPU 동기화](https://github.com/koosyong/caffestudy/wiki/ex_blob#cpugpu-동기화)
    * [Blob 연산](https://github.com/koosyong/caffestudy/wiki/ex_blob#blob-연산)
