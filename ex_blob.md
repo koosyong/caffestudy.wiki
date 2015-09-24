@@ -54,74 +54,122 @@
 
 데이터로 채워진 blob 값을 보고 싶으시죠? 아니면 Filler를 쓰지 않고 각 셀단위로 데이터를 저장하고 싶으세요? 그건 dataset을 다루는 [다음 예제](https://github.com/koosyong/caffestudy/wiki/ex_dataset)에서 같이 알아보도록 하겠습니다.
 
-### 2. blob 초기화 및 데이터 할당
+### 2. CPU/GPU blob 연산
+이번에는 blob 안에 있는 데이터의 연산이 어떻게 이루어지는지 알아보도록 하겠습니다. blob은 여러가지 데이터 연산함수들을 제공하는데요. 자세한건 'ex_math.cpp`에서 다루고, 여기서는 `sumsq_data()` 함수 (sum of squares, 제곱합)를 예로 들어서 blob의 연산 메커니즘을 설명하도록 하겠습니다.
 
-그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
+먼저 `sumsq_data()`함수가 무얼 하는 함수인지 아래 코드를 볼까요?
+```
+   Dtype expected_sumsq = 0;
+   const Dtype* data = blob->cpu_data();
+   for (int i = 0; i < blob->count(); ++i) {
+       expected_sumsq += data[i] * data[i];
+   }
+   cout<<endl;
+   cout<<"expected sumsq of blob: "<<expected_sumsq<<endl;
+   tStart = clock();
+   cout<<"sumsq of blob on cpu: "<<blob->sumsq_data()<<endl;
+   tEnd = clock();
+   COMPTIME("sumsq of blob on cpu");
+```
+수동으로 제곱합을 계산한 값과 `sumsq_data()` 함수를 이용한 값을 비교해 보았습니다. 같아야겠지요? 나중에 실행결과를 직접 확인해 보시구요. 여기서 눈여겨 봐야할 것은 특별한것(?) 없이 `blob->sumsq_data()`함수를 한번 콜 하면 이 연산은 CPU 위에서 이루어진다는 점입니다. 계산 시간은 제 컴퓨터로 0.001164초 걸리는군요. 
 
-* 헤더파일 및 선언부
+그럼 이번에는 이 연산을 GPU 위에서 해 볼까요? 그 아래 코드를 한번 봅시다.
 ```
-   #include <stdio.h>
+   tStart = clock();
+   blob->gpu_data(); // memcopy host to device (to_gpu() in syncedmem.cpp)
+   tEnd = clock();
+   COMPTIME("cpu->gpu time");
 
-   #include "caffe/caffe.hpp"
-   #include "caffe/util/io.hpp"
-   #include "caffe/blob.hpp"
-   #include "caffe/common.hpp"
-   #include "caffe/filler.hpp"
+   tStart = clock();
+   cout<<"sumsq of blob on gpu: "<<blob->sumsq_data()<<endl;
+   tEnd = clock();
+   COMPTIME("sumsq on gpu time");
+```
+계산시간을 측정하는 부분을 빼면 코드가 딱 두 줄 인데요. 첫 번째로 `blob->gpu_data();` 이 명령은 host (CPU)에 있는 메모리를 GPU 메모리로 카피하라는 명령입니다. 옆에 주석에 적어놓은것 처럼, [`syncedmem.cpp`](https://github.com/BVLC/caffe/blob/master/src/caffe/syncedmem.cpp)에서 이 명령을 수행하는데요. 한번 따라가 볼까요? 
+```
+   const void* SyncedMemory::gpu_data() {
+   #ifndef CPU_ONLY
+   to_gpu();
+   return (const void*)gpu_ptr_;
+   #else
+   NO_GPU;
+   #endif
+}
+```
+`gpu_data()`를 콜 하면, 여기에 `to_gpu()' 명령이 있고, 이 명령 안에는 `caffe_gpu_memset(size_, 0, gpu_ptr_);`와 `caffe_gpu_memcpy(size_, cpu_ptr_, gpu_ptr_);`가 있습니다. CUDA가 익숙하신 분들은 GPU에 메모리를 할당하고 host->device 데이터 복사하는 작업임을 알 수 있습니다. 
 
-   using namespace caffe;
-   using namespace std;
-   typedef double Dtype;
-```
-앞에서 `CMakeLists.txt` 파일에 헤더파일 경로를 추가했기 때문에, caffe관련 헤더파일은 `caffe/` 로 시작하면 됩니다. 그 외 `caffe`, `std` 라이브러리를 위한 `namespace`를 지정하고, 데이터 타입 (`Dtype`) 으로는 `double` 을 사용합니다. caffe 라이브러리는 템플릿으로 구성되어 있어서 이와 같이 임의의 데이터 형태를 선언하고 사용할 수 있습니다.
+자, 그런데 문제는 데이터양이 크다면, 이 복사하는 작업도 만만치 않게 계산시간이 걸리다는 점이죠. 얼마나 걸리는지 `cpu->gpu time` 결과를 한번 볼까요? 
 
-* blob 생성
-```
-    Blob<Dtype>* const blob = new Blob<Dtype>(20, 30, 40, 50);
-    if(blob){
-        cout<<"Size of blob:";
-        cout<<" N="<<blob->num();
-        cout<<" K="<<blob->channels();
-        cout<<" H="<<blob->height();
-        cout<<" W="<<blob->width();
-        cout<<" C="<<blob->count();
-        cout<<endl;
-    }
-```
-[blob](http://caffe.berkeleyvision.org/tutorial/net_layer_blob.html)은 caffe의 기초를 이루는 데이터구조 입니다. 다음 예제에서 자세히 설명하겠지만, 여기서는 간단히 어떻게 생성하는지만 알아보겠습니다. 
+제 컴퓨터에서는 0.004674초가 걸렸습니다. 앗, 이거슨 위에서 CPU위에서 제곱합을 연산한 시간보다 자그마치 4배나 더 걸리는 시간이군요? 그럼 그 다음에 GPU위에서 제곱합을 연산한 시간은 0.000229초이네요. 확실히 연산 시간만 보면 GPU에서 연산한 것이 CPU보다는 5배정도 빠르지만 데이터 복사 시간에 훨씬 많은 리소스가 필요하군요.
 
-blob은 number N x channel K x height H x width W 로 구성된 4차원 배열입니다. Blob 템플릿을 통해 새로운 blob을 생성할 때, 다음처럼 데이터 타입(`Dtype`) 및 크기(20, 30, 40, 50)를 초기화 할 수 있습니다:`new Blob<Dtype>(20, 30, 40, 50)`.
+### 3. CPU/GPU 동기화
+눈치채셨겠지만, blob연산의 특징은 CPU에서든 GPU에서든 명령어는 같다는 점입니다. 위에서 `sumsq_data()`는 동일하게 사용되는데, 단지 `gpu_data()`를 하고 나면 CPU데이터가 GPU로 복사가 되고, GPU에 데이터가 있으면 연산 명령은 자동으로 GPU에서 수행하게 되는 것이죠. 
 
-앞의 예제에서는 `blob`은 생성된 blob의 주소값을 가지므로, `blob`이 잘 생성되었다면 null이 아닌 값을 가지므로 `if(blob)`으로 생성여부를 검사할 수 있습니다. 
+그럼, 실수로 GPU에 데이터가 있는데도 `gpu_data()`를 여러번 호출하면 이 무거운 명령을 여러번 수행하게 될까요? blob은 똑똑하게도(당연하게도) GPU 데이터와 CPU 데이터의 갱신여부를 동기화해서 최신의 데이터를 사용하게 됩니다. 즉, GPU의 데이터가 최신이라면 `gpu_data()`를 호출해도, CPU에서 데이터를 가져오지 않고, 반대로 CPU 데이터가 최신이라면 복사를 수행하게 됩니다. 반대로 `cpu_data()`를 호출해도 마찬가지구요. 아래 코드로 한번 확인해 볼까요? 
+```
+   cout<<endl;
+   tStart = clock();
+   blob->gpu_data();   // no data copy since both have up-to-date contents.
+   tEnd = clock();
+   COMPTIME("cpu->gpu time");
+```
+자, 위에 이어서 첫 번째 호출된 `gpu_data()`는 아무 동작을 하지 않습니다. 즉 계산 시간을 확인해보면 1e-06초 의미 없죠. 
 
-생성된 blob의 각 차원 영역의 크기는 `num()`,`channels()`, `height()`, `width()`으로 얻을 수 있으며, 볼륨(N x K x H x W)은 `count()`으로 받습니다.
+그럼 이번에는 GPU위의 데이터에 변화를 주어 봅시다. 
 ```
-   Size of blob: N=20 K=30 H=40 W=50 C=1200000
+   // gpu data manipulation
+   const Dtype kDataScaleFactor = 2;
+   blob->scale_data(kDataScaleFactor); // change data on gpu
 ```
-* filler를 이용한 blob 데이터 초기화
+`scale_data()`는 blob안에 각 데이터에다가 곱하기를 하는 것이겠죠? 그러면 현재 GPU상의 데이터는 두 배씩 커졌는데, CPU상의 데이터는 예전 그대로 입니다. 여기서 GPU데이터를 CPU로 복사해봅시다.
 ```
-    FillerParameter filler_param;
-    filler_param.set_min(-3);
-    filler_param.set_max(3);
-    UniformFiller<Dtype> filler(filler_param);
-    filler.Fill(blob);
+   tStart = clock();
+   blob->cpu_data();   // memcopy device to host (to_cpu() in syncedmem.cpp)
+   tEnd = clock();
+   COMPTIME("gpu->cpu time");
 ```
+`cpu_data()` 역시 현재 GPU 메모리 값이 CPU 메모리보다 최신이면 복사를 수행하고, 아니면 수행하지 않습니다. 여기서는 복사가 되었겠죠? 계산 시간을 살펴보면 0.001744초로 아까 CPU에서 GPU로 복사할 때 보다는 2.5배정도 빠르군요. (이유는 묻지 마세요. 그냥 사실 확인만 ㅎㅎ)
 
-filler 역시 다음 예제에서 더 자세히 설명할텐데요, 여기서는 생성된 blob에 임의의 초기값을 할당하는데 사용하였습니다. `UniformFiller`는 주어진 영역 (-3~3) 안에서 균일하게 임의의 값을 생성(균일분포에서 각 값을 샘플링)하여 blob을 모든 요소값을 채웁니다. 
+그럼 마지막으로, 여기서 `sumsq_data()`를 호출하면 어디서 계산이 될까요? 현재 CPU로 데이터를 복사한 상태로 GPU값과 CPU값이 동일하니, 이 작업은 GPU에서 이루어집니다. 계산 시간을 확인해보면 알 수 있죠.
+```
+   tStart = clock();
+   cout<<"sumsq of blob on gpu: "<<blob->sumsq_data()<<endl;   // this is done on gpu
+   tEnd = clock();
+   COMPTIME("sumsq on gpu time");
+```
+결과는 0.000169초로 아까 CPU에서 계산한 시간 0.001164과 GPU에서 계산한 시간 0.000229 중에 후자와 비슷하다는 것을 확인할 수 있습니다. 
 
-* blob 절대값 합 계산
-```
-    Dtype expected_asum = 0;
-    const Dtype* data = blob->cpu_data();
-    for (int i = 0; i < blob->count(); ++i) {
-        expected_asum += fabs(data[i]);
-    }    
-    cout<<"expected asum of blob: "<<expected_asum<<endl;
-    cout<<"asum of blob on cpu: "<<blob->asum_data()<<endl;
-```
+### 4. Blob 연산
+이번에는 앞에서 알아본 `sumsq_data()` 제곱합 외에 다른 blob에서 가능한 연산을 알아보도록 하겠습니다. 여기서는 `mutable_gpu_data()` 라는 개념이 나오니 잘 봐주세요. 
 
-blob은 cpu 또는 gpu 상에서 여러가지 연산을 할 수 있는 기능을 제공합니다. 위의 예제는 blob의 데이터를 불러와서 (`blob->cpu_data();`) 각 요소의 절대값을 모두 합한 `expected_asum` 값과, blob에서 제공하는 절대값의 합을 구하는 기능 (`blob->asum_data()`)을 이용한 결과가 같다는 것을 보입니다. 
+`ex_math.cpp` 파일을 한번 열어보세요. 이번에는 blob을 생성한 후에 다른 방법으로 난수값을 할당해 보겠습니다.
 ```
-   expected asum of blob: 1.80006e+06
-   asum of blob on cpu: 1.80006e+06
+   Blob<Dtype>* blob_in = new Blob<Dtype>(20, 30, 40, 50);
+   Blob<Dtype>* blob_out = new Blob<Dtype>(20, 30, 40, 50);
+   int n = blob_in->count();
+
+   // random number generation
+   caffe_gpu_rng_uniform<Dtype>(n, -3, 3, blob_in->mutable_gpu_data());
 ```
-위의 예제에서, `blob->cpu_data();`에서 굳이 왜 cpu를 명시하는지, 그럼 gpu 위에서는 어떻게 계산을 하는지, cpu와 gpu의 계산 속도 차이는 얼마나 되는지 등이 궁금하시죠? 그건 다음 예제에서 blob의 다른 기능들과 함께 설명하도록 하겠습니다. 
+여기서 `caffe_gpu_rng_uniform<type>()` 함수가 사용되었습니다. 그리고 특이한 점은 사용된 데이터의 주소값으로 `blob_in->mutable_gpu_data()`을 사용했는데요. CPU든 GPU든 blob의 데이터를 접근할 때, 데이터를 쓸 수 있게 하려면 앞에 `mutable`을 붙여야 합니다. 안붙이면 읽기전용이죠. 아마 Caffe에서 주소를 통한 데이터 직접 접근은 허용하되, 혹시 잘못 쓸까봐 보호 차원에서 쓰는 데이터는 더 귀찮게 해놓은것 같습니다. 
+
+뒤에 보실 연산함수들도 모두 `caffe_gpu_`로 시작하는데요. 이 함수들은 util 안에 있는 [math_functions.hpp](https://github.com/BVLC/caffe/blob/master/include/caffe/util/math_functions.hpp)안에 정의되어 있습니다. 함수 구현은 CPU 연산은 [math_functions.cpp](https://github.com/BVLC/caffe/blob/master/src/caffe/util/math_functions.cpp), GPU 연산은 [math_functions.cu](https://github.com/BVLC/caffe/blob/master/src/caffe/util/math_functions.cu) 여기서 자세히 보실 수 있습니다. 
+
+여기서는 GPU 연산만 해보도록 하겠습니다. 첫 번째로 절대갑합을 구해보죠. 
+```
+   Dtype asum;
+   caffe_gpu_asum<Dtype>(n, blob_in->gpu_data(), &asum);
+   cout<<"asum: "<<asum<<endl;
+```
+결과는 1.79959e+06으로 뭐 의미가 있는 수 같네요. ㅎㅎ
+
+그리고 아래처럼 다른 함수들도 한번 테스트 해보세요.
+```
+   caffe_gpu_sign<Dtype>(n, blob_in->gpu_data(), blob_out->mutable_gpu_data());
+   caffe_gpu_sgnbit<Dtype>(n, blob_in->gpu_data(), blob_out->mutable_gpu_data());
+   caffe_gpu_abs<Dtype>(n, blob_in->gpu_data(), blob_out->mutable_gpu_data());
+   caffe_gpu_scale<Dtype>(n, 10, blob_in->gpu_data(), blob_out->mutable_gpu_data());
+```
+여기서는 `blob_in`은 읽기, `blob_out`은 쓰기 전용입니다. 
+
+다음 예제에서는 난수말고, 의미있는 데이터셋에서 데이터를 읽어서 blob에 저장하고, 이 값들을 접근해서 한번 display까지 해보도록 하겠습니다. 
