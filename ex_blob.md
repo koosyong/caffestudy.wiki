@@ -36,6 +36,25 @@
 ```
    Blob<Dtype>* const blob = new Blob<Dtype>(20, 30, 40, 50);
 ```
+이 부분은 첫 번째 예제와 같이 n=20, c=30, h=40, w=50 인 blob을 생성했습니다. 한번 생성된 blob은 다음 보시는것처럼 크기를 재형상화(reshaping)할 수 있습니다.
+```
+   blob->Reshape(50, 40, 30, 20);
+```
+이것은 나중에 기존에 만들어진 네트워크 모델에다가 새로운 데이터를 넣어서 prediction을 하거나, fine tuning 할 때 유용하게 사용할 수 있으니 잘 봐두세요.
+
+그 다음에는 `UniformFiller`로 균일분포에서 셈플링한 난수를 blob에 채워봅시다.
+```
+   FillerParameter filler_param;
+   filler_param.set_min(-3);
+   filler_param.set_max(3);
+   UniformFiller<Dtype> filler(filler_param);
+   filler.Fill(blob);
+```
+`UniformFiller`외에도 `Filler`에는 `ConstantFiller`, `GaussianFiller`, `PositiveUnitballFiller`, `XavierFiller` 등이 있습니다. 이름만 보셔도 감이 오시죠? 자세한 정보는 [`Filler.hpp`](https://github.com/BVLC/caffe/blob/master/include/caffe/filler.hpp)를 보세요. ([Filler](https://github.com/koosyong/caffestudy/wiki/Filler)만 다루는 위키페이지를 하나 만들어야겠습니다.)
+
+데이터로 채워진 blob 값을 보고 싶으시죠? 아니면 Filler를 쓰지 않고 각 셀단위로 데이터를 저장하고 싶으세요? 그건 dataset을 다루는 [다음 예제](https://github.com/koosyong/caffestudy/wiki/ex_dataset)에서 같이 알아보도록 하겠습니다.
+
+### 2. blob 초기화 및 데이터 할당
 
 그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
 
