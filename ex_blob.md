@@ -2,8 +2,7 @@
 
 ***
 ## 소스파일
-이번 예제에서는 두 개의 소스파일을 준비했습니다. `ex_blob.cpp`과 `ex_math.cpp` 인데요. CMake에 아직 익숙하지 않으신 분들을 위해서 한 프로젝트에서 두 개의 실행파일을 어떻게 만드는지 간단히 알아볼까요? 
-### CMakeLists.txt
+이번 예제에서는 두 개의 소스파일을 준비했습니다. `ex_blob.cpp`과 `ex_math.cpp` 인데요. CMake에 아직 익숙하지 않으신 분들을 위해서 한 프로젝트에서 두 개의 실행파일을 어떻게 만드는지 간단히 알아볼까요? `CMakeLists.txt`파일을 열어보면 다음과 같습니다.
 ```
    cmake_minimum_required(VERSION 2.8.8)
 
@@ -19,6 +18,12 @@
    add_executable(ex_math ex_math.cpp)
    target_link_libraries(ex_math ${Caffe_LIBRARIES})
 ```
+척 보시면 아시겠죠? `add_executable()`와 `target_link_libraries()`를 그냥 두 번 써주면 됩니다. 참 쉽죠? 
+
+먼저 첫 번째 `ex_blob.cpp` 파일에서는 blob의 초기화, 재형상화, 난수값 할당, 연산 등을 소개하고요. 특히 CPU에서 또는 GPU에서 선택하여 연산하는 방법과, 실행할 때의 계산 속도 차이를 한번 살펴보도록 하겠습니다. 
+
+두 번째 `ex_math.cpp` 파일에서는 Caffe가 지원하는 blob에서의 연산 종류가 무엇이 있는지 알아보고, 그 중에 몇 가지는 한번 테스트 해보도록 하죠.. 
+
 ### 1. ex_blob.cpp 파일
 그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
 
