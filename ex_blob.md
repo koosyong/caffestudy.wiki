@@ -2,7 +2,7 @@
 
 ***
 ## 소스파일
-이번 예제에서는 두 개의 소스파일을 준비했습니다. `ex_blob.cpp`과 `ex_math.cpp` 인데요. CMake에 아직 익숙하지 않으신 분들을 위해서 한 프로젝트에서 두 개의 실행파일을 어떻게 만드는지 간단히 알아볼까요? `CMakeLists.txt`파일을 열어보면 다음과 같습니다.
+이번 예제에서는 두 개의 소스파일을 준비했습니다. `ex_blob.cpp`과 `ex_math.cpp` 인데요. CMake에 아직 익숙하지 않으신 분들을 위해서 한 프로젝트에서 두 개의 실행파일을 어떻게 만드는지 간단히 알아볼까요? `CMakeLists.txt`파일을 열어보면 다음과 같습니다. (프로젝트 파일을 여는 방법은 [여기](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)을 보세요.)
 ```
    cmake_minimum_required(VERSION 2.8.8)
 
@@ -24,7 +24,19 @@
 
 두 번째 `ex_math.cpp` 파일에서는 Caffe가 지원하는 blob에서의 연산 종류가 무엇이 있는지 알아보고, 그 중에 몇 가지는 한번 테스트 해보도록 하죠.. 
 
-### 1. ex_blob.cpp 파일
+### 1. blob 초기화 및 데이터 할당
+여러분들의 [`ex_blob.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex2_blob/ex_blob.cpp)파일을 한번 열어보세요. 헤더파일 및 선언부는 특별한건 없지만, 나중에 계산 속도를 측정해 보기 위해서 `COMPTIME()` 하나 만들어 봤어요. 
+```
+   clock_t tStart, tEnd;
+   #define COMPTIME(X)          \
+   cout << "CompTime of "<< (X) <<": " << (double)(tEnd-tStart)/CLOCKS_PER_SEC<<endl;
+```
+
+그럼 `main()`함수 안에 있는 초기화 부분을 먼저 보도록 합시다. 
+```
+   Blob<Dtype>* const blob = new Blob<Dtype>(20, 30, 40, 50);
+```
+
 그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
 
 * 헤더파일 및 선언부
