@@ -18,8 +18,8 @@
    * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/hello_caffe#준비)
    * [컴파일 및 프로그램 실행](https://github.com/koosyong/caffestudy/wiki/hello_caffe#실행)
    * [소스파일을 살펴봅시다](https://github.com/koosyong/caffestudy/wiki/hello_caffe#소스파일)
-* Blob
-   * 예제 파일 준비
+* [Blob](ex_blob) (_koosyong_)
+   * [예제 파일 준비](https://github.com/koosyong/caffestudy/wiki/ex_blob#준비)
    * 렌덤 데이터 생성
    * 데이터 접근 및 할당
    * CPU/GPU 동기화
