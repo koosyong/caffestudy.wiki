@@ -2,25 +2,24 @@
 
 ***
 ## 소스파일
-### 1. 프로젝트 소스 파일 열기
-eclipse, codeblocks, vim 등 각자 선호하는 코딩 툴이 있을텐데요. 저는 개인적으로 QtCreator를 선호합니다. 본 예제는 QtCreator를 이용해서 프로젝트 소스 파일을 열어보겠습니다. (다른 툴을 이용하시는 분들은 각자의 툴로 main.cpp 파일을 여신 다음에 2번으로 넘어가시면 됩니다.)
+이번 예제에서는 두 개의 소스파일을 준비했습니다. `ex_blob.cpp`과 `ex_math.cpp` 인데요. CMake에 아직 익숙하지 않으신 분들을 위해서 한 프로젝트에서 두 개의 실행파일을 어떻게 만드는지 간단히 알아볼까요? 
+### CMakeLists.txt
+```
+   cmake_minimum_required(VERSION 2.8.8)
 
-* 우분투에서는 아래와 같이 QtCreator를 설치할 수 있습니다. 
-```
-   sudo apt-get install qtcreator
-```
-   다른 운영체제 QtCreator는 [여기](https://www.qt.io/download-open-source/)서 다운 받으실 수 있습니다. 
-* ex1_hellocaffe 폴더로 이동하신 후에 아래처럼 프로젝트를 엽니다.
-```
-   qtcreator CMakeLists.txt
-```
-아래와 같은 화면에서 빌드 파일을 생성할 폴더를 선택합니다. 위에서 생성한 ex1_hellocaffe/build 폴더를 선택하셔도 되고 따로 만드셔도 됩니다.
-![project configuration](https://github.com/koosyong/caffestudy/blob/master/docs/wiki/ex1_hellocaffe/project.png)
-폴더 선택 후에 configure project 버튼을 누르면, 아래 그림처럼 hellocaffe 이름으로 프로젝트가 열리고, CMakeLists.txt 파일 및 main.cpp 파일을 확인 또는 편집할 수 있습니다.
-![project configuration](https://github.com/koosyong/caffestudy/blob/master/docs/wiki/ex1_hellocaffe/main.png)
-> QtCreator Tip: Compile & Build는 Ctrl+B, 생성된 프로그램 실행은 Ctrl+R 입니다. 
+   project (ex_blob)
 
-### 2. main.cpp 파일
+   find_package(Caffe)
+   include_directories(${Caffe_INCLUDE_DIRS})
+   add_definitions(${Caffe_DEFINITIONS})
+
+   add_executable(ex_blob ex_blob.cpp)
+   target_link_libraries(ex_blob ${Caffe_LIBRARIES})
+
+   add_executable(ex_math ex_math.cpp)
+   target_link_libraries(ex_math ${Caffe_LIBRARIES})
+```
+### 1. ex_blob.cpp 파일
 그럼 이제 `hellocaffe` 예제에 사용된 [`main.cpp`](https://github.com/koosyong/caffestudy/blob/master/examples/ex1_hellocaffe/main.cpp) 소스코드를 차례로 살펴보도록 하겠습니다. 
 
 * 헤더파일 및 선언부
