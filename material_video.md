@@ -18,3 +18,7 @@ Ruslan Salakhutdinov 교수가 20th ACM SIGKDD Conference on Knowledge Discovery
 Nando de Freitas 교수가 2015 봄에 옥스포드에서 강의한 16강 짜리 동영상 입니다. 
    * [비디오 링크](https://www.youtube.com/playlist?list=PLE6Wd9FR--EfW8dtjAuPoTuPcqmOV53Fu)
    * 저자: [Nando de Freitas](http://www.cs.ox.ac.uk/people/nando.defreitas)
+
+### Deep Learning Summer School, Montreal 2015
+여기 공개된 동영상 강의들이면 머신러닝 기초부터 최신 딥러닝 기술까지 완벽 정리입니다. 
+   * [비디오 링크](http://videolectures.net/deeplearning2015_montreal/)
