@@ -51,7 +51,7 @@ cd lmdb/libraries/liblmdb
 make && make install
 ```
 
-### 2) Caffe 홈페이지와 일치하지 않는 의존성 패키지(OpenCV, boost) 설치
+### 3) Caffe 홈페이지와 일치하지 않는 의존성 패키지(OpenCV, boost) 설치
 - Boost 1.55<br>
 caffe 홈페이지에서 boost 1.55 이상을 권장하고 있습니다만, 적혀있는 설치법대로 하면 하위 버전이 설치되는 것 같아서
 패키지 이름을 바꿔서 시도했습니다.
@@ -68,7 +68,7 @@ sudo apt-get update
 sudo apt-get install libopencv-dev
 ```
 
-### 3) Anaconda python 설치
+### 4) Anaconda python 설치
 HDF5 등 python 의존성 라이브러리가 [Anaconda python](https://store.continuum.io/cshop/anaconda/)을 통해 설치됩니다.
 그냥 python을 가지고 진행해도 되지만, 후에 혹시 문제가 생길까봐 Anaconda python을 설치했습니다.
 구체적인 과정은 간단하므로 생략하고, CMAKE의 Path 설정을 해줘야합니다. ~/.bashrc파일을 열어서 다음과 같은 내용을 추가합니다.
@@ -77,20 +77,23 @@ export PATH=/home/Username/anaconda/bin:$PATH (자동으로 추가되기도 합�
 export CMAKE_PREFIX_PATH=/home/Username/anaconda:$CMAKE_PREFIX_PATH
 ```
 
-### 4) Python 의존성 라이브러리 설치
+### 5) Python 의존성 라이브러리 설치
 numpy, pandas 등 python에서 필요한 라이브러리를 설치합니다.
 ```
 cd $CAFFEROOT/python
 for req in $(cat requirements.txt); do pip install $req; done
 ```
 
-### 5) CUDA 설치
+### 6) CUDA 설치
 생략 (설치 디렉토리 /usr/local/cuda)
 
-### 6) cuDNN 설치
+### 7) cuDNN 설치
 생략 (설치 디렉토리 /usr/local/cuda/lib64 및 include에 직접 복사함.)
 
-### 7) Caffe 설치
+### 7) Cmake 3.3 설치
+생략
+
+### 8) Caffe 설치
 - Github에서 caffe를 다운 받습니다.
 ```
   git clone https://github.com/BVLC/caffe.git
